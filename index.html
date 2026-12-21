@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Urtrade Produkt- &amp; Upgrade-Katalog</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f6;
+      --border: #d9dee7;
+      --text: #111827;
+      --text-muted: #525d70;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-text: #1d4ed8;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --banner-bg: #1e293b;
+      --banner-text: #f8fafc;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #2c384e;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-text: #93c5fd;
+      --success: #4ade80;
+      --success-bg: rgba(74, 222, 128, 0.15);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.16);
+      --banner-bg: #020617;
+      --banner-text: #e2e8f0;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-banner {
+      background: var(--banner-bg);
+      color: var(--banner-text);
+      padding: 10px 16px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .top-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38bdf8;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .theme-btn {
+      background: rgba(255,255,255,0.12);
+      color: var(--banner-text);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 34px;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+    .page-header {
+      margin-bottom: 20px;
+    }
+    .page-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+    .page-summary {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .section-heading {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .metric-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .metric-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .metric-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .metric-detail {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .segmented {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .seg-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .seg-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s, transform 0.12s;
+    }
+    .card.clickable { cursor: pointer; }
+    .card.clickable:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .card.accent-border {
+      border: 2px solid var(--accent);
+    }
+    .img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .img-wrap.square {
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+    }
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .img-wrap.square img {
+      object-fit: contain;
+    }
+    .img-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .small { font-size: 13px; color: var(--text-muted); }
+    .strong { font-weight: 700; color: var(--text); }
+    .price-line { font-size: 15px; font-weight: 600; color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { opacity: 0.92; text-decoration: none; }
+    .btn-quiet:hover { border-color: var(--accent); text-decoration: none; }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .badge.accent {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .props-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .prop-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .prop-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 3px;
+    }
+    .prop-val {
+      font-size: 14px;
+      color: var(--text);
+    }
+    .config-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.25fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .config-grid { grid-template-columns: 1fr; }
+    }
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 10px;
+    }
+    .tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      min-height: 76px;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .tile.active {
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .tile-price {
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .input-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .input-group input, .select-input {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 15px;
+      min-height: 44px;
+      width: 100%;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+    }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    .tone-success {
+      color: var(--success);
+      background: var(--success-bg);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .tone-warn {
+      color: var(--warn);
+      background: var(--warn-bg);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+    .callout strong { color: var(--accent-text); }
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      align-items: start;
+      margin-top: 12px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+    }
+    details.collapsible summary {
+      cursor: pointer;
+      list-style: none;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 40px;
+    }
+    details.collapsible summary::-webkit-details-marker { display: none; }
+    .sources-footer {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .expired-box {
+      max-width: 560px;
+      margin: 12vh auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .expired-box h1 { margin: 0 0 12px; font-size: 24px; }
+    .expired-box p { margin: 0; color: var(--text-muted); font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="top-banner" id="topBanner">
+    <div class="top-banner-left">
+      <span class="dot"></span>
+      <span>Temporäre Vorschau · gültig bis 28.12.2026 (21:05 MEZ)</span>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">🌙 Dunkel</button>
+  </div>
+  <main class="container" id="app"></main>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // Clientseitiges Ablaufdatum: 28.12.2026 21:05 MEZ (UTC+1)
+    var EXPIRES_AT = new Date("2026-12-28T21:05:00+01:00").getTime();
+    var appEl = document.getElementById("app");
+    var bannerEl = document.getElementById("topBanner");
+
+    // Theme toggle (praktisch für Auto-Display bei Tag/Nacht)
+    var themeBtn = document.getElementById("themeToggle");
+    function setDark(on) {
+      document.documentElement.classList.toggle("dark", on);
+      if (themeBtn) themeBtn.textContent = on ? "☀️ Hell" : "🌙 Dunkel";
+      try { localStorage.setItem("urtrade_theme", on ? "dark" : "light"); } catch (e) {}
+    }
+    (function initTheme() {
+      var saved = null;
+      try { saved = localStorage.getItem("urtrade_theme"); } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      setDark(saved ? saved === "dark" : prefersDark);
+    })();
+    if (themeBtn) {
+      themeBtn.addEventListener("click", function () {
+        setDark(!document.documentElement.classList.contains("dark"));
+      });
+    }
+
+    if (Date.now() > EXPIRES_AT) {
+      if (bannerEl) bannerEl.style.display = "none";
+      appEl.innerHTML =
+        '<div class="expired-box">' +
+          '<h1>Link abgelaufen</h1>' +
+          '<p>Dieser temporäre Katalog-Link ist seit dem 28.12.2026 abgelaufen.</p>' +
+        '</div>';
+      return;
+    }
+
+    var CATALOG_DATA = {"STANDFUSS_MATRIX":[{"nr":"1","typ":"Design-Steckfuß (Acryl/Holz aus Verschnitt, ohne Licht)","aufpreis":"+0,00 €","ek":"~0,15–0,30 € (Verschnitt)","nutzen":"Im Lockpreis inklusive – verhindert die 1–3★-Frustfalle unaufstellbarer nackter Platten."},{"nr":"2","typ":"Echtholz-Sockel Eiche/Buche geölt (ohne Licht)","aufpreis":"+4,90 €","ek":"~1,20–1,80 €","nutzen":"Warme Naturholz-Haptik für Kunden, die kein Kabel oder Licht möchten."},{"nr":"3","typ":"LED-Holzsockel Buche/Eiche Warmweiß (USB)","aufpreis":"+7,90–9,90 €","ek":"~3,65–4,39 € netto (EU-Richtwert Brildor/BestSub)","nutzen":"Der Bestseller-Standard: macht das Acryl-Schild zur warmen Stimmungsleuchte."},{"nr":"4","typ":"LED-Holzsockel mit Dimmer & Timer (USB)","aufpreis":"+10,90 €","ek":"~4,50–5,20 €","nutzen":"Hohe Conversion-Rate (Accelery-Benchmark: +16,98 € zusammen für LED + Dimmer/Timer)."},{"nr":"5","typ":"7-Farben-RGB LED-Sockel inkl. Fernbedienung","aufpreis":"+11,90 €","ek":"~4,20–5,50 €","nutzen":"Starker Jugend-/Musik- & Schlafzimmer-Hebel (Giftove/iDIY-Benchmark: +18,99–19,99 €)."},{"nr":"6","typ":"Kabelloser Akku-LED-Holzsockel (USB-C aufladbar)","aufpreis":"+12,90 €","ek":"~5,50–6,80 € (z. B. Brildor Akku-Serie)","nutzen":"Löst das größte Ärgernis auf Sideboards: kein sichtbares USB-Kabel."},{"nr":"7","typ":"Walnuss-LED-Sockel inkl. CO2-Laser-Widmung auf dem Sockel","aufpreis":"+13,90 €","ek":"~4,50–5,50 € + ~15 Sek. Laserzeit","nutzen":"Doppelte Personalisierung auf Platte + Sockel – enormer emotionaler Mehrwert."},{"nr":"8","typ":"Premium Bluetooth-Lautsprecher-/Wecker-LED-Sockel","aufpreis":"+19,90 €","ek":"~8,50–11,50 €","nutzen":"High-Ticket-Anker (Lampephoto-Benchmark: +14,99 bis +24,99 €)."}],"ALL_PRODUCTS":[{"id":"p1","number":1,"name":"Song-Cover & QR-Code Acryl-Plaque","shortName":"Song-Cover","category":"Acryl & LED-Schilder","imageAsset":"assets/p1.jpg","imageAlt":"Song-Cover Acryl-Plaque mit UV-Paarfoto und CO2-Lasergravur auf Walnuss-LED-Sockel neben Magnetbox","imageCaption":"Konzeptbild: 5 mm Acryl-Song-Plaque mit UV-Foto, lasergraviertem Titel/Datum, LED-Sockel & Magnetbox","machines":["UV-Drucker","CO2-Laser"],"basePrice":10.9,"baseSummary":"10×15 cm UV-Acryl-Song-Plaque inkl. selbst gelasertem Steckfuß aus Verschnitt (sofort aufstellbar)","baseMaterialCost":1.4,"baseLaborShipping":4.3,"sourcingNote":"Eigenmarken-Acryl + Steckfuß aus Verschnitt; LED-Sockel aus EU-B2B (Brildor/BestSub).","topBenchmarkSummary":"B0CVL3VR2K: 19,99→44,92 € · B0CH3JSCDN: 9,90→32,50 € · B0D41Q754R: 15,92→48,88 €","benchmarks":[{"asin":"B0CVL3VR2K","label":"B0CVL3VR2K","detail":"19,99 → 44,92 €"},{"asin":"B0CH3JSCDN","label":"B0CH3JSCDN","detail":"9,90 → 32,50 €"},{"asin":"B0D41Q754R","label":"B0D41Q754R","detail":"15,92 → 48,88 € (+6,99 € Versand)"}],"tiers":[{"id":"format","label":"Format der Acrylplatte","bestsellerId":"std","options":[{"id":"kompakt","label":"Kompakt 10×15 cm","price":0,"materialCost":0,"laborShipExtra":0,"why":"Sofort aufstellbarer Einstieg ohne Frust"},{"id":"std","label":"Standard 15×20 cm „Empfohlen“","price":4.9,"materialCost":0.7,"laborShipExtra":0.3,"why":"Perfektes Song-Cover-Format fürs Regal"},{"id":"xl","label":"Galerie XL 20×28 cm, 5 mm Acryl","price":8.9,"materialCost":1.9,"laborShipExtra":0.8,"why":"Präsentes Hauptgeschenk mit edler 5-mm-Kante"}]},{"id":"sockel","label":"Standfuß & Beleuchtung","bestsellerId":"led-warm","options":[{"id":"steck","label":"Design-Steckfuß o. Licht","price":0,"materialCost":0,"laborShipExtra":0,"why":"Im Lockpreis enthalten"},{"id":"led-warm","label":"LED-Holzsockel Warmweiß","price":7.9,"materialCost":3.8,"laborShipExtra":0.4,"why":"Bestseller-Beleuchtung für warme Atmosphäre"},{"id":"led-rgb","label":"7-Farben-RGB LED inkl. Fernbedienung","price":11.9,"materialCost":4.6,"laborShipExtra":0.5,"why":"Beliebt bei Musik-/Song-Geschenken"},{"id":"led-bt","label":"Bluetooth-Lautsprecher-LED-Sockel","price":19.9,"materialCost":9.5,"laborShipExtra":0.8,"why":"Spielt den eigenen Paar-Song direkt über den Sockel ab"}]}],"addons":[{"id":"hybrid","label":"UV-Foto + CO2-Lasergravur Hybrid","price":3.9,"materialCost":0.1,"laborShipExtra":0.6,"why":"Tiefgravierte Songzeile mit echtem Leuchteffekt"},{"id":"usb","label":"DE-USB-Netzstecker","price":2.9,"materialCost":0.9,"laborShipExtra":0.1,"why":"Sofort einstecken ohne freien Handy-Lader","bestseller":true},{"id":"check4k","label":"Profi-Check & 4K-Schärfung","price":2.9,"materialCost":0,"laborShipExtra":0.3,"why":"Nimmt Angst vor unscharfen Handyfotos (~95 % Marge)","bestseller":true},{"id":"magnetbox","label":"Magnetbox + Anlasskarte","price":4.9,"materialCost":1.4,"laborShipExtra":0.4,"why":"Sofort übergabefertig verpackt"},{"id":"mini-key","label":"Mini-Partner-Schlüsselanhänger (gleiches Motiv)","price":4.9,"materialCost":0.9,"laborShipExtra":0.4,"why":"2-in-1-Paargeschenk ohne Extra-Versand"}]},{"id":"p10","number":2,"name":"Schallplatten-Optik (Vinyl) Acryl-Plaque","shortName":"Vinyl-Plaque","category":"Acryl & LED-Schilder","imageAsset":"assets/p10.jpg","imageAlt":"Runde schwarze Schallplatten-Optik Acrylplatte mit UV-Paarfoto in der Mitte auf warmweißem LED-Holzsockel","imageCaption":"Konzeptbild: Runde Vinyl-Acrylplatte mit UV-Foto-Label, Songtitel & warmweißem Echtholz-LED-Sockel","machines":["UV-Drucker","CO2-Laser"],"basePrice":10.9,"baseSummary":"Runde Vinyl-Acrylplatte (Ø 15 cm) inkl. Design-Steckfuß, UV-Paarfoto & Songtitel","baseMaterialCost":1.5,"baseLaborShipping":4.3,"sourcingNote":"Eigenständige Form per CO2-Laserschnitt + schwarzer/transparenter UV-Druck mit Rillen-Optik.","topBenchmarkSummary":"B0DTV3BF9G: 15,98 → 42,94 € (600+/Monat)","benchmarks":[{"asin":"B0DTV3BF9G","label":"B0DTV3BF9G","detail":"15,98 → 42,94 € (600+/Monat, starker Dimmer/Timer-Hebel)"}],"tiers":[{"id":"format","label":"Durchmesser der Vinyl-Platte","bestsellerId":"std","options":[{"id":"mini","label":"Kompakt Ø 15 cm","price":0,"materialCost":0,"laborShipExtra":0,"why":"Klickstarker 10,90-€-Einstieg"},{"id":"std","label":"Standard Ø 20 cm „Empfohlen“","price":4.9,"materialCost":0.8,"laborShipExtra":0.3,"why":"Authentische Single-Schallplatten-Präsenz"},{"id":"lp","label":"LP-Format Ø 25 cm (5 mm Acryl)","price":8.9,"materialCost":1.9,"laborShipExtra":0.7,"why":"Eindrucksvolle Retro-LP-Größe fürs Wohnzimmer"}]},{"id":"sockel","label":"Standfuß & LED-Sockel","bestsellerId":"dimmer","options":[{"id":"steck","label":"Design-Steckfuß o. Licht","price":0,"materialCost":0,"laborShipExtra":0,"why":"Sofort aufstellbar ohne Zwangskauf"},{"id":"warm","label":"LED-Holzsockel Warmweiß","price":7.9,"materialCost":3.8,"laborShipExtra":0.4,"why":"Warmes Kantenlicht hebt die Vinyl-Rillen hervor"},{"id":"dimmer","label":"LED-Holzsockel mit Dimmer & Timer","price":10.9,"materialCost":4.7,"laborShipExtra":0.5,"why":"Belegter Conversion-Treiber (B0DTV3BF9G)"},{"id":"akku","label":"Kabelloser Akku-LED-Sockel (USB-C)","price":12.9,"materialCost":5.8,"laborShipExtra":0.5,"why":"Kein störendes Kabel auf Sideboard oder Nachttisch"}]}],"addons":[{"id":"spotify","label":"Scanbarer Spotify-QR / Song-Code","price":1.9,"materialCost":0,"laborShipExtra":0.2,"why":"Direkt mit dem Handy abspielbar (~100 % Marge)","bestseller":true},{"id":"usb","label":"DE-USB-Netzstecker","price":2.9,"materialCost":0.9,"laborShipExtra":0.1,"why":"Sofort startklar nach dem Auspacken","bestseller":true},{"id":"check4k","label":"Profi-Foto-Check & 4K-Schärfung","price":2.9,"materialCost":0,"laborShipExtra":0.3,"why":"Saubere Hauttöne & runder Zuschnitt im Label"},{"id":"magnetbox","label":"Schwarze Magnet-Geschenkbox","price":4.9,"materialCost":1.4,"laborShipExtra":0.4,"why":"Sieht aus wie eine edle Collector-Edition"}]},{"id":"p11","number":3,"name":"LED-Acryl-Fotocollage (bis 7 Fotos)","shortName":"Fotocollage","category":"Acryl & LED-Schilder","imageAsset":"assets/p11.jpg","imageAlt":"Große klare Acryl-Fotocollage im Hochformat mit 7 Paarfotos und Laser-Textzeile auf Holz-LED-Sockel","imageCaption":"Konzeptbild: Hochformat-Acryl-Fotocollage mit 7 UV-Fotos, Laser-Widmung & Echtholz-LED-Sockel","machines":["UV-Drucker","CO2-Laser"],"basePrice":11.9,"baseSummary":"12×18 cm klare Acryl-Fotocollage (3–4 Fotos) inkl. Design-Steckfuß & Wunschtext","baseMaterialCost":1.6,"baseLaborShipping":4.4,"sourcingNote":"Massives Suchvolumen im Parent-Listing (B0CXDLJV9N: 33.464 €/Mo); ideal für Jahrestag, Urlaub & Familie.","topBenchmarkSummary":"B0CXDLJV9N: 33.464 €/Mo Parent · B0CJ33L8J9: 17,99 → 38,94 €","benchmarks":[{"asin":"B0CJ33L8J9","label":"B0CJ33L8J9","detail":"17,99 → 38,94 €"},{"asin":"B0CXDLJV9N","label":"B0CXDLJV9N","detail":"33.464 €/Monat Parent-Umsatz (Helium-10-Beleg)"}],"tiers":[{"id":"format","label":"Format & Foto-Anzahl","bestsellerId":"xl5","options":[{"id":"kompakt","label":"Kompakt 12×18 cm (3–4 Fotos)","price":0,"materialCost":0,"laborShipExtra":0,"why":"Günstiger Einstieg für kleine Momente"},{"id":"std","label":"Standard 15×22 cm (5 Fotos)","price":4.9,"materialCost":0.8,"laborShipExtra":0.4,"why":"Mehr Platz für Gesichter & Details"},{"id":"xl5","label":"Galerie XL 20×28 cm, 5 mm Acryl (bis 7 Fotos)","price":7.9,"materialCost":1.9,"laborShipExtra":0.8,"why":"Bei 7 Fotos greifen Kunden fast immer zum Großformat"}]},{"id":"sockel","label":"Standfuß & Beleuchtung","bestsellerId":"led","options":[{"id":"steck","label":"Design-Steckfuß o. Licht","price":0,"materialCost":0,"laborShipExtra":0,"why":"Im Lockpreis enthalten"},{"id":"led","label":"LED-Holzsockel Warmweiß (breit)","price":8.9,"materialCost":4.1,"laborShipExtra":0.5,"why":"Gleichmäßige Ausleuchtung über die gesamte Collage"},{"id":"akku","label":"Kabelloser Akku-LED-Sockel (USB-C)","price":12.9,"materialCost":5.8,"laborShipExtra":0.5,"why":"Frei aufstellbar ohne Kabelsalat"}]}],"addons":[{"id":"check4k","label":"Profi-Collage-Layout & 4K-Check","price":2.9,"materialCost":0,"laborShipExtra":0.5,"why":"Bei 7 Handyfotos riesige Zahlungsbereitschaft für sauberen Beschnitt","bestseller":true},{"id":"usb","label":"DE-USB-Netzstecker","price":2.9,"materialCost":0.9,"laborShipExtra":0.1,"why":"Direkt verschenkfertig einsteckbar","bestseller":true},{"id":"retusche","label":"KI-Farbabgleich & Retusche aller Fotos","price":4.9,"materialCost":0,"laborShipExtra":0.7,"why":"Harmonischer Look trotz unterschiedlicher Lichtstimmungen"},{"id":"magnetbox","label":"XL-Magnet-Geschenkbox + Karte","price":5.9,"materialCost":1.7,"laborShipExtra":0.4,"why":"Schützt die große Platte und wirkt sofort edel"}]},{"id":"p12","number":4,"name":"Herz-Fotolampe (3D-Konturschnitt)","shortName":"Herz-Lampe","category":"Acryl & LED-Schilder","imageAsset":"assets/p12.jpg","imageAlt":"Herzförmig lasergeschnittene Acryl-Fotolampe mit warmweiß leuchtender Kante und Namen auf modernem Holzsockel","imageCaption":"Konzeptbild: CO2-lasergeschnittene Herz-Fotolampe mit leuchtender Polierkante & Akku-LED-Holzsockel","machines":["UV-Drucker","CO2-Laser"],"basePrice":11.9,"baseSummary":"Herzförmig CO2-lasergeschnittene Acrylplatte (14×14 cm) inkl. Design-Steckfuß & UV-Foto","baseMaterialCost":1.6,"baseLaborShipping":4.4,"sourcingNote":"High-Ticket-Nische: Lampephoto (B09MYGPCVH) zeigt 2.638 Bewertungen und bis 76,95 € Warenkorb.","topBenchmarkSummary":"B09MYGPCVH: 39,99 → 76,95 € (2.638 Bew.) · B0HLSNW3WK","benchmarks":[{"asin":"B09MYGPCVH","label":"B09MYGPCVH","detail":"39,99 → 76,95 € (2.638 Bewertungen, Bluetooth-/Wecker-Sockel)"},{"asin":"B0HLSNW3WK","label":"B0HLSNW3WK","detail":"Herz-Acryl-Fotolampe Benchmark"}],"tiers":[{"id":"format","label":"Herz-Format","bestsellerId":"gross","options":[{"id":"kompakt","label":"Kompakt 14×14 cm","price":0,"materialCost":0,"laborShipExtra":0,"why":"Klickstarker Einstieg deutlich unter 39,99 € Konkurrenz"},{"id":"gross","label":"Großformat 20×20 cm (5 mm Acryl)","price":5.9,"materialCost":1.3,"laborShipExtra":0.5,"why":"Polierte 5-mm-Laserkante fängt das LED-Licht brillant ein"},{"id":"xl","label":"Galerie-Herz 25×25 cm (5 mm Acryl)","price":9.9,"materialCost":2.2,"laborShipExtra":0.8,"why":"Eindrucksvolles Hauptgeschenk zu Valentinstag & Hochzeit"}]},{"id":"sockel","label":"Standfuß & Beleuchtung","bestsellerId":"akku","options":[{"id":"steck","label":"Design-Steckfuß o. Licht","price":0,"materialCost":0,"laborShipExtra":0,"why":"Sofort aufstellbare Basis"},{"id":"warm","label":"LED-Holzsockel Warmweiß","price":7.9,"materialCost":3.8,"laborShipExtra":0.4,"why":"Romantisches warmweißes Kantenleuchten"},{"id":"akku","label":"Kabelloser Akku-LED-Sockel (USB-C)","price":12.9,"materialCost":5.8,"laborShipExtra":0.5,"why":"Frei platzierbar auf Nachttisch & Regal ohne USB-Kabel"},{"id":"bt","label":"Bluetooth-Lautsprecher-/Wecker-Sockel","price":19.9,"materialCost":9.5,"laborShipExtra":0.8,"why":"Lampephoto-High-Ticket-Hebel (+14,99 bis +24,99 € belegt)"}]}],"addons":[{"id":"uvco2","label":"UV-Foto + echte CO2-Laser-Schrift","price":3.9,"materialCost":0.1,"laborShipExtra":0.6,"why":"Namen & Datum leuchten plastisch in der Acrylplatte","bestseller":true},{"id":"check4k","label":"Profi-Foto-Check & 4K-Schärfung","price":2.9,"materialCost":0,"laborShipExtra":0.3,"why":"Saubere Einpassung ins Herz ohne abgeschnittene Gesichter"},{"id":"magnetbox","label":"Magnet-Geschenkbox + Anlasskarte","price":4.9,"materialCost":1.4,"laborShipExtra":0.4,"why":"Direkt verschenkfertiges Unboxing"}]},{"id":"p13","number":5,"name":"Familien- & Oma/Opa-Fotolampe","shortName":"Oma/Opa-Lampe","category":"Acryl & LED-Schilder","imageAsset":"assets/p13.jpg","imageAlt":"Familien- und Großeltern-Acryl-Fotolampe mit 4 Enkelfotos und graviertem Titel Beste Oma und Opa auf LED-Holzsockel","imageCaption":"Konzeptbild: Großeltern-/Familien-Fotolampe mit 4 Kinderfotos, Laser-Titel „Beste Oma & Opa“ & LED-Sockel","machines":["UV-Drucker","CO2-Laser"],"basePrice":11.9,"baseSummary":"12×17 cm Acryl-Familienlampe (bis 4 Fotos + Wunsch-Titel „Beste Oma & Opa“) inkl. Steckfuß","baseMaterialCost":1.5,"baseLaborShipping":4.4,"sourcingNote":"Ganzjährig starkes Geschenksegment (Geburtstag, Weihnachten, Mutter-/Vatertag); B0DVLPG4HR beweist 5.495 €/Mo & hohe Digital-Upsells.","topBenchmarkSummary":"B0DVLPG4HR: 19,99 → 50,42 € (H10 5.495 €/Mo) · B0CRZCVRRX","benchmarks":[{"asin":"B0DVLPG4HR","label":"B0DVLPG4HR","detail":"19,99 → 50,42 € (H10 5.495 €/Mo; 4K +3,99 €, Bilderweiterung +1,99 €)"},{"asin":"B0CRZCVRRX","label":"B0CRZCVRRX","detail":"Familien-/Großeltern-Fotolampe Benchmark"}],"tiers":[{"id":"format","label":"Format der Familienlampe","bestsellerId":"std","options":[{"id":"kompakt","label":"Kompakt 12×17 cm","price":0,"materialCost":0,"laborShipExtra":0,"why":"Attraktiver Lockpreis unter 12 €"},{"id":"std","label":"Standard 15×20 cm „Empfohlen“","price":4.9,"materialCost":0.7,"laborShipExtra":0.3,"why":"Alle 4 Enkelfotos klar und gut lesbar auch für Senioren"},{"id":"xl","label":"Galerie XL 20×28 cm (bis 6 Enkelfotos)","price":8.9,"materialCost":1.9,"laborShipExtra":0.8,"why":"Platz für die ganze Großfamilie"}]},{"id":"sockel","label":"Standfuß & Beleuchtung","bestsellerId":"warm","options":[{"id":"steck","label":"Design-Steckfuß o. Licht","price":0,"materialCost":0,"laborShipExtra":0,"why":"Kein Kabel nötig, sofort aufstellbar"},{"id":"warm","label":"LED-Holzsockel Warmweiß","price":7.9,"materialCost":3.8,"laborShipExtra":0.4,"why":"Angenehmes warmes Licht für die Wohnzimmer-Kommode"},{"id":"dimmer","label":"LED-Holzsockel mit Dimmer & Timer","price":10.9,"materialCost":4.7,"laborShipExtra":0.5,"why":"Schaltet sich abends automatisch ab – ideal für Großeltern"},{"id":"walnuss","label":"Walnuss-LED inkl. CO2-Widmung","price":13.9,"materialCost":4.9,"laborShipExtra":0.8,"why":"Zusätzliche Widmung „In Liebe eure Enkel“ auf dem Sockel"}]}],"addons":[{"id":"check4k","label":"Profi-Check & 4K-Schärfung","price":2.9,"materialCost":0,"laborShipExtra":0.3,"why":"Rettet gemischte WhatsApp-Enkelfotos (~95 % Marge)","bestseller":true},{"id":"magnetbox","label":"Magnet-Geschenkbox + Anlasskarte","price":4.9,"materialCost":1.4,"laborShipExtra":0.4,"why":"Direkt schön verpackt zum Geburtstag oder Fest","bestseller":true},{"id":"usb","label":"DE-USB-Netzstecker","price":2.9,"materialCost":0.9,"laborShipExtra":0.1,"why":"Großeltern haben oft keinen freien USB-Stecker übrig"},{"id":"retusche","label":"KI-Bilderweiterung & Retusche","price":4.9,"materialCost":0,"laborShipExtra":0.5,"why":"Gleicht Belichtung & Bildausschnitte sauber an"}]},{"id":"p14","number":6,"name":"Hochzeits-Geldgeschenk-Acryl-Rahmen (Flitterwochen)","shortName":"Geldgeschenk","category":"Acryl & LED-Schilder","imageAsset":"assets/p14.jpg","imageAlt":"Personalisierte Hochzeits-Acrylplatte auf Holzfuß mit Hochzeitsauto-Motiv, Namen und dekorativen Geldschein-Rollen","imageCaption":"Konzeptbild: Flitterwochen-Geldgeschenk aus UV-Acryl mit Hochzeitsauto, LED-Sockel & Geldschein-Haltern","machines":["UV-Drucker","CO2-Laser"],"basePrice":10.9,"baseSummary":"15×20 cm Hochzeits-Acrylplatte (Auto/Flitterwochen-Motiv, Namen & Datum) inkl. Holz-Steckfuß","baseMaterialCost":1.5,"baseLaborShipping":4.4,"sourcingNote":"Maverton (B0DJFHNYBD) beweist +115 % Konfigurator-Aufschlag (18,99 → 40,94 €); DEL MÀ lässt 0 € liegen.","topBenchmarkSummary":"B0DJFHNYBD: 18,99 → 40,94 € (+115 %) · B0CT61D2B1: 24,90 € + 4,90 € Versand","benchmarks":[{"asin":"B0DJFHNYBD","label":"B0DJFHNYBD","detail":"18,99 → 40,94 € (XL +4,99 €, Ständer +9,99 €, Box +1,99 €, 3D-Karte +1,99 €)"},{"asin":"B0CT61D2B1","label":"B0CT61D2B1","detail":"24,90 € + 4,90 € Versand (0 € Konfigurator-Upsell)"}],"tiers":[{"id":"format","label":"Format der Hochzeitsplatte","bestsellerId":"xl","options":[{"id":"std","label":"Standard 15×20 cm","price":0,"materialCost":0,"laborShipExtra":0,"why":"Klickstarker Einstieg weit unter 18,99 € Benchmark"},{"id":"xl","label":"XL-Format 21×30 cm „Empfohlen“","price":4.9,"materialCost":1.1,"laborShipExtra":0.4,"why":"Maverton beweist +4,99 € Zahlungsbereitschaft für XL"}]},{"id":"sockel","label":"Aufsteller & Beleuchtung","bestsellerId":"led","options":[{"id":"holz","label":"Design-Holzfuß o. Licht","price":0,"materialCost":0,"laborShipExtra":0,"why":"Sofort aufstellbares Geldgeschenk"},{"id":"led","label":"LED-Holzsockel Warmweiß","price":8.9,"materialCost":3.9,"laborShipExtra":0.5,"why":"Wird nach der Hochzeit als Erinnerungsleuchte weitergenutzt"},{"id":"walnuss","label":"Walnuss-LED inkl. CO2-Widmung","price":13.9,"materialCost":4.9,"laborShipExtra":0.8,"why":"Persönlicher Trauspruch direkt im Sockel"}]}],"addons":[{"id":"clips","label":"Geldschein-Clip / Reagenzglas-Set","price":2.9,"materialCost":0.5,"laborShipExtra":0.2,"why":"Scheine sicher & dekorativ befestigen ohne Klebeband","bestseller":true},{"id":"holzkarte","label":"Gravierte 3D-Holz-Grußkarte","price":3.9,"materialCost":0.45,"laborShipExtra":0.3,"why":"Wertiger als Papier-3D-Karten (+1,99 € bei Maverton)","bestseller":true},{"id":"usb","label":"DE-USB-Netzstecker","price":2.9,"materialCost":0.9,"laborShipExtra":0.1,"why":"Sofort nutzbar auf dem Geschenketisch"},{"id":"box","label":"Geschenkbox mit Natur-Holzwolle","price":4.9,"materialCost":1.3,"laborShipExtra":0.4,"why":"Sicherer Transport zur Hochzeitslocation"}]},{"id":"p2","number":7,"name":"LED-Sternenkarte (Acryl auf Holzsockel)","shortName":"Sternenkarte","category":"Acryl & LED-Schilder","imageAsset":"assets/p2.jpg","imageAlt":"Kristallklare LED-Sternenkarte mit Nachthimmel, Koordinaten und warmweißem Holzsockel","imageCaption":"Konzeptbild: Personalisierte LED-Sternenkarte mit exaktem Nachthimmel, Datum & Walnuss-LED-Sockel","machines":["UV-Drucker","CO2-Laser"],"basePrice":10.9,"baseSummary":"10×15 cm Acryl-Sternenkarte (exakter Sternenhimmel nach Ort & Datum) inkl. Design-Steckfuß","baseMaterialCost":1.3,"baseLaborShipping":4.3,"sourcingNote":"Klar getrennt vom 15-mm-Massivblock: Hier steht der leuchtende Sternenhimmel auf Holzsockel im Fokus.","topBenchmarkSummary":"B09QD11JWM: 16,99 → 58,95 € · B0DTTZKYZ7: 15,98 → 29,96 € · B0DJ8VB64R","benchmarks":[{"asin":"B0DJ8VB64R","label":"B0DJ8VB64R","detail":"LED-Sternenkarte Benchmark"},{"asin":"B0DTTZKYZ7","label":"B0DTTZKYZ7","detail":"15,98 → 29,96 €"},{"asin":"B09QD11JWM","label":"B09QD11JWM","detail":"16,99 → 58,95 €"}],"tiers":[{"id":"format","label":"Format der Sternenkarte","bestsellerId":"m","options":[{"id":"s","label":"S 10×15 cm","price":0,"materialCost":0,"laborShipExtra":0,"why":"Klickstarker Einstiegspreis"},{"id":"m","label":"M 15×20 cm „Meistgewählt“","price":6,"materialCost":0.7,"laborShipExtra":0.3,"why":"Sternbilder & feine Sternlinien optimal erkennbar"},{"id":"l","label":"L 20×25 cm (5 mm Acryl)","price":10,"materialCost":1.6,"laborShipExtra":0.7,"why":"Großer Blickfang fürs Schlaf- oder Wohnzimmer"}]},{"id":"sockel","label":"Standfuß & Beleuchtung","bestsellerId":"walnuss","options":[{"id":"steck","label":"Design-Steckfuß o. Licht","price":0,"materialCost":0,"laborShipExtra":0,"why":"Sofort aufstellbar ohne Zwang"},{"id":"led-dimmer","label":"Echtholz-LED inkl. Dimmer & Timer","price":10.9,"materialCost":4.7,"laborShipExtra":0.5,"why":"Lässt den Sternenhimmel abends sanft leuchten"},{"id":"walnuss","label":"Walnuss-LED inkl. CO2-Widmung","price":13.9,"materialCost":4.9,"laborShipExtra":0.8,"why":"Persönliche Widmung direkt im edlen Walnusssockel"}]}],"addons":[{"id":"holz-layer","label":"3D-Holz-Layer-Akzent (CO2-Laser)","price":4.9,"materialCost":0.5,"laborShipExtra":0.7,"why":"Echte Tiefenwirkung durch gelasertes Holz-Element"},{"id":"usb","label":"DE-USB-Netzstecker","price":2.9,"materialCost":0.9,"laborShipExtra":0.1,"why":"Sofort startklar aus der Box"},{"id":"magnet-holz","label":"Magnetbox + CO2-Holzkarte","price":6.9,"materialCost":1.8,"laborShipExtra":0.5,"why":"Komplett geschenkfertig inkl. gravierter Grußkarte"}]},{"id":"p15","number":8,"name":"„Wo alles begann“-15-mm-Massiv-Acrylblock (Koordinaten & Stadtkarte)","shortName":"Massivblock","category":"Acryl & LED-Schilder","imageAsset":"assets/p15.jpg","imageAlt":"Schwerer freistehender 15-mm-Massiv-Acrylblock mit Stadtkarte, rotem Herz-Pin, Koordinaten und Datum ohne Sockel","imageCaption":"Konzeptbild: Freistehender 15-mm-Massiv-Acrylblock mit Stadtkarte, Herz-Pin & Koordinaten (ohne Sockel)","machines":["UV-Drucker","Faserlaser","CO2-Laser"],"basePrice":12.9,"baseSummary":"Kompakter 15-mm-Massiv-Acrylblock (10×10 cm, freistehend ohne Sockel) mit Stadtkarte, Herz-Pin & Koordinaten","baseMaterialCost":2.6,"baseLaborShipping":4.5,"sourcingNote":"Eigenes Premium-Segment ohne Kabel/WEEE-Thema – schwere Kristallblock-Haptik steht komplett frei.","topBenchmarkSummary":"B0CS6V2WP8: 13,98 → 40,94 € (300+/Mo) · B0DWMZXW3X: 13,99 → 39,95 €","benchmarks":[{"asin":"B0CS6V2WP8","label":"B0CS6V2WP8","detail":"13,98 → 40,94 € (300+/Monat)"},{"asin":"B0DWMZXW3X","label":"B0DWMZXW3X","detail":"13,99 → 39,95 €"}],"tiers":[{"id":"block","label":"Format des 15-mm-Massivblocks","bestsellerId":"std","options":[{"id":"kompakt","label":"Kompakt-Block 10×10×1,5 cm","price":0,"materialCost":0,"laborShipExtra":0,"why":"Wertiger, schwerer Einstieg ohne Sockel"},{"id":"std","label":"15-mm-Standardblock 15×15 cm „Empfohlen“","price":9,"materialCost":2.6,"laborShipExtra":0.6,"why":"Deutlich wuchtigere Kristall-Optik & lesbare Straßenkarte"},{"id":"xl","label":"Galerie-Massivblock 20×15×2,0 cm","price":14.9,"materialCost":4.4,"laborShipExtra":1,"why":"Maximale Tiefenwirkung durch 20-mm-Kristallkante"}]}],"addons":[{"id":"drei-orte","label":"3-Orte-Meilenstein-Edition","price":5.9,"materialCost":0,"laborShipExtra":0.5,"why":"Kennenlernen, Antrag & Hochzeit auf einem Block (0 € Material)","bestseller":true},{"id":"key1","label":"1× Faserlaser-Koordinaten-Anhänger","price":6.9,"materialCost":1.1,"laborShipExtra":0.5,"why":"Trägt die exakten Koordinaten täglich am Schlüsselbund mit","bestseller":true},{"id":"key2","label":"2× Partner-Koordinaten-Anhänger-Set","price":10.9,"materialCost":2.1,"laborShipExtra":0.7,"why":"Abgestimmtes Paar-Bundle im selben Design"},{"id":"magnetbox","label":"Magnet-Geschenkbox mit Schaumstoff-Inlay","price":4.9,"materialCost":1.5,"laborShipExtra":0.4,"why":"Schützt den schweren Block & sorgt für Luxus-Unboxing"}]},{"id":"p16","number":9,"name":"Erlenholz-Baumscheibe mit Foto-Gravur","shortName":"Baumscheibe","category":"Holz, Glas & H10-Deko","imageAsset":"assets/p16.jpg","imageAlt":"Dicke Erlenholz-Baumscheibe mit Rinde, CO2-lasergraviertem Paarfoto und Datum auf kleiner Holz-Staffelei","imageCaption":"Konzeptbild: Echte Erlenholz-Baumscheibe mit Rinde, detaillierter CO2-Foto-Gravur & Holz-Staffelei","machines":["CO2-Laser"],"basePrice":14.9,"baseSummary":"Mini-Erlenholz-Baumscheibe (12–15 cm, echte Rinde) mit CO2-Laser-Fotogravur","baseMaterialCost":2.6,"baseLaborShipping":4.8,"sourcingNote":"Helium-10-Gigant: B0D6YSM5CB macht 29.262 €/Mo und skaliert über Durchmesser bis 141,40 €! EU-Erlenholz-Scheiben ideal über PL/CZ/DE.","topBenchmarkSummary":"B0D6YSM5CB: H10 29.262 €/Mo (34,90 → 141,40 € über Größe!)","benchmarks":[{"asin":"B0D6YSM5CB","label":"B0D6YSM5CB","detail":"H10 29.262 €/Monat · 34,90 → 141,40 € (Größenstaffel als Haupthebel)"}],"tiers":[{"id":"size","label":"Durchmesser der Erlenholz-Baumscheibe","bestsellerId":"m","options":[{"id":"mini","label":"Mini 12–15 cm","price":0,"materialCost":0,"laborShipExtra":0,"why":"Klickstarker Einstieg weit unter 34,90 € Benchmark"},{"id":"m","label":"Standard 20–23 cm „Meistgewählt“","price":12,"materialCost":3,"laborShipExtra":1,"why":"Gesichter & feine Details kommen optimal zur Geltung"},{"id":"l","label":"Groß 28–32 cm","price":25,"materialCost":6.2,"laborShipExtra":1.8,"why":"Eindrucksvolles Wand- & Kommoden-Unikat"},{"id":"xl","label":"XL-Prunkscheibe 35–40 cm","price":45,"materialCost":11.5,"laborShipExtra":3.2,"why":"High-Ticket-Anker nach B0D6YSM5CB-Vorbild (bis 141 €)"}]}],"addons":[{"id":"text","label":"Wunschtext & Datum unter dem Foto","price":4,"materialCost":0,"laborShipExtra":0.3,"why":"Macht das Natur-Unikat zum persönlichen Jahrestagsgeschenk","bestseller":true},{"id":"staffelei","label":"Passende Holz-Staffelei (Tischaufsteller)","price":3.9,"materialCost":1,"laborShipExtra":0.3,"why":"Sofort sicher aufstellbar ohne Wandbohren","bestseller":true},{"id":"back","label":"Verdeckte Rückseiten-Widmung (CO2-Laser)","price":4.9,"materialCost":0,"laborShipExtra":0.7,"why":"Geheimer Brief auf der Holzrückseite (~0 € Material-EK)","bestseller":true},{"id":"aufhaenger","label":"Vormontierter Wandaufhänger + Schutzlack","price":3.9,"materialCost":0.5,"laborShipExtra":0.4,"why":"Schützt vor Ausbleichen und hängt plan an der Wand"}]},{"id":"p17","number":10,"name":"Lackglas-Windlicht personalisiert (Familie / Paar)","shortName":"Windlicht","category":"Holz, Glas & H10-Deko","imageAsset":"assets/p17.jpg","imageAlt":"Mattschwarzes Lackglas-Windlicht mit lasergraviertem Familien- und Herzen-Motiv von innen golden beleuchtet neben Geschenkbox","imageCaption":"Konzeptbild: Mattschwarzes Lackglas-Windlicht mit golddurchleuchtender CO2-Gravur & Präsentbox","machines":["CO2-Laser"],"basePrice":11.9,"baseSummary":"1× personalisiertes Lackglas-Windlicht (Mattschwarz/Bordeaux, außen matt, innen gold/silber) mit CO2-Rundumgravur","baseMaterialCost":2.1,"baseLaborShipping":4.5,"sourcingNote":"Massive Markt-Lücke: B0CG9RMP84 macht 14.147 €/Mo, aber fast der gesamte Wettbewerb bietet 0 € Konfigurator-Upsells!","topBenchmarkSummary":"B0CG9RMP84: H10 14.147 €/Mo · B0BHYV4KP9 · B0GLQJ5D5D (0 € Upsell im Markt!)","benchmarks":[{"asin":"B0CG9RMP84","label":"B0CG9RMP84","detail":"H10 14.147 €/Monat – riesiges Volumen ohne Upsell-Leiter"},{"asin":"B0BHYV4KP9","label":"B0BHYV4KP9","detail":"Lackglas-Windlicht Benchmark (0 € Konfigurator-Aufschläge)"},{"asin":"B0GLQJ5D5D","label":"B0GLQJ5D5D","detail":"Personalisiertes Windlicht Benchmark"}],"tiers":[{"id":"set","label":"Set-Größe","bestsellerId":"1er","options":[{"id":"1er","label":"1× Einzel-Windlicht","price":0,"materialCost":0,"laborShipExtra":0,"why":"Klickstarker Einstieg unter 12 €"},{"id":"2er","label":"2er-Paar-Set (z. B. Schwarz + Weiß/Bordeaux)","price":9.9,"materialCost":2.2,"laborShipExtra":0.9,"why":"Doppelte Lichtwirkung auf dem Esstisch bei kaum Mehr-Versand"}]}],"addons":[{"id":"box","label":"Premium-Präsentbox mit Natur-Holzwolle","price":7.9,"materialCost":2,"laborShipExtra":0.5,"why":"Bruchsicher verpackt & sofort edel verschenkbar","bestseller":true},{"id":"teelicht","label":"Warmweißes Flacker-LED-Teelicht (inkl. Batterie)","price":2.9,"materialCost":0.7,"laborShipExtra":0.1,"why":"Sofort ausprobieren ohne Feuerzeug & kindersicher","bestseller":true},{"id":"back","label":"Rückseiten-Gravur (Datum / Wunschspruch)","price":3.9,"materialCost":0,"laborShipExtra":0.5,"why":"360°-Leuchteffekt (~0 € Material-EK)","bestseller":true},{"id":"deckel","label":"Gravierter Bambus-Deckel / Untersetzer (CO2-Laser)","price":3.9,"materialCost":0.8,"laborShipExtra":0.4,"why":"Schützt vor Staub & dient abends als edler Untersetzer","bestseller":true}]},{"id":"p18","number":11,"name":"2er-Set gravierte Weingläser in Präsentbox","shortName":"Weingläser-Set","category":"Holz, Glas & H10-Deko","imageAsset":"assets/p18.jpg","imageAlt":"Zwei personalisierte Weingläser mit feiner Lasergravur in offener schwarzer Premium-Präsentbox auf Natur-Holzwolle","imageCaption":"Konzeptbild: 2er-Set lasergravierte Weingläser in schwarzer Präsentbox auf Natur-Holzwolle","machines":["CO2-Laser"],"basePrice":12.9,"baseSummary":"1× lasergraviertes Markenglas-Rohling (Eigenmarke, 450 ml) mit Namen & Datum (sicher verpackt)","baseMaterialCost":2.2,"baseLaborShipping":4.9,"sourcingNote":"100 % Eigenmarken-Glasrohlinge (keine Fremdmarken-Logos); Benchmark B0GYSP92DZ beweist +9,99 € Aufpreis für Verpackung/Set.","topBenchmarkSummary":"B0GYSP92DZ: 21,90 → 31,89 € (+5,99 € Versand)","benchmarks":[{"asin":"B0GYSP92DZ","label":"B0GYSP92DZ","detail":"21,90 → 31,89 € + 5,99 € Versand (37,88 € gesamt)"}],"tiers":[{"id":"set","label":"Anzahl Gläser","bestsellerId":"2er","options":[{"id":"1er","label":"1× Einzelglas (Einstieg)","price":0,"materialCost":0,"laborShipExtra":0,"why":"Attraktiver Lockpreis für Einzelgeschenke"},{"id":"2er","label":"2er-Paar-Set (Hochzeit / Jahrestag)","price":8.9,"materialCost":2.2,"laborShipExtra":0.9,"why":"Standard-Wahl für Paare & Hochzeitsgeschenke"}]},{"id":"box","label":"Geschenkverpackung","bestsellerId":"schwarz","options":[{"id":"karton","label":"Sicherer Versandkarton","price":0,"materialCost":0,"laborShipExtra":0,"why":"Bruchsicherer Standardversand"},{"id":"schwarz","label":"Präsentbox Schwarz/Gold + Natur-Holzwolle","price":8.9,"materialCost":2.3,"laborShipExtra":0.6,"why":"Sofort eindrucksvoll übergabefertig auf dem Geschenketisch"},{"id":"holzbox","label":"CO2-gravierte Holz-Präsentbox (EU-Birke)","price":12.9,"materialCost":4.2,"laborShipExtra":1,"why":"Dauerhafte Erinnerungsbox mit demselben Hochzeitsmotiv"}]}],"addons":[{"id":"untersetzer","label":"2× gravierte Holz-/Schiefer-Untersetzer","price":4.9,"materialCost":0.8,"laborShipExtra":0.4,"why":"Schützt den Tisch & komplettiert das Genuss-Set"},{"id":"holzkarte","label":"Gravierte 3-mm-Holz-Grußkarte","price":3.9,"materialCost":0.45,"laborShipExtra":0.3,"why":"Persönliche Glückwünsche ohne Extra-Kartenkauf","bestseller":true}]},{"id":"p3","number":12,"name":"Faserlaser-Schlüsselanhänger & Partner-Set","shortName":"Schlüsselanhänger","category":"Metall / Faserlaser","imageAsset":"assets/p3.jpg","imageAlt":"Zwei schwere Edelstahl-Schlüsselanhänger mit Epoxid-Dome-Foto und Kalendergravur in Walnuss-Geschenkschatulle","imageCaption":"Konzeptbild: Schwerer ≥2-mm-Edelstahl mit 3D-Epoxid-Farbfoto, Kalendergravur, Leder-Karabiner & Walnuss-Box","machines":["Faserlaser","UV-Drucker","CO2-Laser"],"basePrice":8.9,"baseSummary":"1× schwerer, sauber entgrateter ≥2-mm Edelstahl-Anhänger, verschweißte Öse, 1-seitige Gravur, gratis Versand","baseMaterialCost":1.2,"baseLaborShipping":2.9,"sourcingNote":"Sofort-Baustelle Eigenprodukt B0CFF8XJ3C (4,2★): Unbedingt auf getrommelte/entgratete ≥2-mm-Rohlinge + verschweißte Öse umstellen & gratis Versand einrechnen.","topBenchmarkSummary":"B0DHPJS4W9: 5,95 → 22,74 €+ (4.000+/Mo) · B0GZD1JDPY: 4,9★ (Epoxid-Dome)","benchmarks":[{"asin":"B0DHPJS4W9","label":"B0DHPJS4W9","detail":"5,95 → mind. 22,74 €+ (4.000+/Mo, 35 % Negativ-Foto)"},{"asin":"B0GZD1JDPY","label":"B0GZD1JDPY","detail":"9,99 €, 4,9★ (700+/Mo, Farbfoto unter 3D-Epoxid-Dome)"},{"asin":"B0DH57JMQM","label":"B0DH57JMQM","detail":"12,90 €, 4,7★ (50 g schwerer Edelstahl, 200+/Mo)"},{"asin":"B0CFF8XJ3C","label":"B0CFF8XJ3C (Eigen)","detail":"14,99 € + 4,90 € Versand, 4,2★ (Kanten-Upgrade nötig!)"}],"tiers":[{"id":"front","label":"Veredelung Vorderseite","bestsellerId":"epoxid","options":[{"id":"text","label":"Textgravur (Faserlaser)","price":0,"materialCost":0,"laborShipExtra":0,"why":"Klickstarker <10-€-Einstieg mit langlebiger Gravur"},{"id":"hd-foto","label":"HD-Faserlaser-Fotogravur","price":3.9,"materialCost":0,"laborShipExtra":0.5,"why":"Kontrastoptimierte Gravur (Marktbeleg B0DHPJS4W9 +3,99 €)"},{"id":"epoxid","label":"UV-Farbfoto mit 3D-Epoxid-Dome","price":5.9,"materialCost":0.5,"laborShipExtra":0.8,"why":"Löst den 35-%-Dunkel-Pain-Point von S/W-Laserfotos (4,9★-Hebel)"}]}],"addons":[{"id":"back","label":"Rückseiten-Kalender/Koordinaten","price":4.9,"materialCost":0,"laborShipExtra":0.5,"why":"Geheime Widmung, Herz-Kalender oder Spotify-Code","bestseller":true},{"id":"partner","label":"Partner-2er-Set („Für Sie & Ihn“)","price":8.9,"materialCost":1.5,"laborShipExtra":0.7,"why":"Höchster wahrgenommener Wert bei minimalem Zusatz-EK"},{"id":"leder","label":"Echtleder-Schlaufe + massiver Karabiner","price":4.9,"materialCost":1.1,"laborShipExtra":0.3,"why":"Wertiges Männer-/Partner-Accessoire ohne Ring-Bruch-Angst"},{"id":"walnuss","label":"CO2-gravierte Walnuss-Schatulle","price":6.9,"materialCost":1.9,"laborShipExtra":0.6,"why":"5★-Unboxing-Treiber (B0DHPJS4W9 nimmt +5,90 € für Standardbox)","bestseller":true},{"id":"wallet","label":"Faserlaser-Metall-Wallet-Card","price":6.9,"materialCost":0.8,"laborShipExtra":0.4,"why":"0 € Zusatz-Versand, extrem hohe Marge („Immer im Portemonnaie“)"},{"id":"nfc","label":"Unsichtbarer NFC-Song-Tag","price":4.9,"materialCost":0.3,"laborShipExtra":0.4,"why":"Scan öffnet gemeinsamen Song oder Videobotschaft (Cent-EK)"},{"id":"karte","label":"UV-Grußkarte","price":2.9,"materialCost":0.3,"laborShipExtra":0.2,"why":"Spart den separaten Kartenkauf"}]},{"id":"p4","number":13,"name":"Holz-Erinnerungs- & Hochzeitskiste","shortName":"Hochzeitskiste","category":"Holz, Glas & H10-Deko","imageAsset":"assets/p4.jpg","imageAlt":"Offene Birkenholz-Hochzeitskiste mit CO2-Deckelgravur, UV-Paarfoto im Innendeckel, Geldgeschenk-Inlay und Holz-Grußkarte","imageCaption":"Konzeptbild: EU-Birkenholzkiste mit CO2-Deckelgravur, UV-Farbfoto im Innendeckel, Geldgeschenk-Inlay & Messingverschluss","machines":["CO2-Laser","UV-Drucker","Faserlaser"],"basePrice":11.9,"baseSummary":"Box S (16×12×7 cm), Birke/Kiefer aus EU, inkl. CO2-Deckelgravur","baseMaterialCost":2.7,"baseLaborShipping":4.8,"sourcingNote":"EU-Rohlinge aus PL/CZ (z. B. BOX4WINE / Holzschachteln.de); für sauberen UV-Innendeckeldruck Birke/Buche statt harziger Kiefer wählen.","topBenchmarkSummary":"B07N8Y4YD3: 24,95 → 35,85 € (Schloss +4,95 €) · B0FS59VPGX: 32,95 €","benchmarks":[{"asin":"B07N8Y4YD3","label":"B07N8Y4YD3","detail":"24,95 → 35,85 € (inkl. Versand, Schloss +4,95 €)"},{"asin":"B0FS59VPGX","label":"B0FS59VPGX","detail":"32,95 € (0 € Konfigurator-Upsell)"}],"tiers":[{"id":"size","label":"Kistengröße (S → M → XL)","bestsellerId":"m","options":[{"id":"s","label":"S 16×12×7 cm (Geldgeschenk-Box)","price":0,"materialCost":0,"laborShipExtra":0,"why":"Perfekt für Geldscheine, Gutscheine & Schmuck"},{"id":"m","label":"M 30×20×14 cm (Hochzeitskiste)","price":8.9,"materialCost":2.5,"laborShipExtra":0.9,"why":"Klassisches Erinnerungskisten-Format – stärkster Warenkorb-Hebel"},{"id":"xl","label":"XL 40×30×14 cm (Album & Schleier)","price":14.9,"materialCost":4.8,"laborShipExtra":1.5,"why":"Platz für Fotoalbum, Baby-Set oder Braut-Accessoires"}]},{"id":"lid","label":"Innendeckel-Veredelung (USP)","bestsellerId":"uv-foto","options":[{"id":"none","label":"Ohne Innendeckel-Veredelung","price":0,"materialCost":0,"laborShipExtra":0,"why":"Schlichter Naturholz-Innenraum"},{"id":"co2","label":"CO2-Widmung / Gedicht","price":4.9,"materialCost":0,"laborShipExtra":0.7,"why":"Hohe Emotionalität beim Aufklappen (~0 € Material-EK)"},{"id":"uv-foto","label":"UV-Farbfotodruck im Innendeckel","price":6.9,"materialCost":0.35,"laborShipExtra":0.8,"why":"Bietet keiner der geprüften Holzkisten-Wettbewerber"}]}],"addons":[{"id":"inlay","label":"CO2-Geldgeschenk-/Fächer-Inlay","price":4.9,"materialCost":0.8,"laborShipExtra":0.6,"why":"Sofort verschenkfertiges Geldgeschenk aus 3–4 mm Sperrholz"},{"id":"schloss","label":"Metall-Schnappverschluss Gold/Schwarz","price":4.9,"materialCost":0.6,"laborShipExtra":0.5,"why":"Sichtbare Wertigkeit (Marktbeleg LAUBLUST +4,95 €)","bestseller":true},{"id":"untersetzer","label":"2× gravierte Untersetzer","price":4.9,"materialCost":0.8,"laborShipExtra":0.4,"why":"Passendes Begleit-Set im identischen Hochzeitsdesign"},{"id":"ringbox","label":"Mini-Ringbox-Add-on","price":6.9,"materialCost":1.6,"laborShipExtra":0.5,"why":"Hebt das Set in die Premium-Hochzeitsklasse"},{"id":"karte-wolle","label":"3-mm-Holz-Glückwunschkarte + Holzwolle","price":3.9,"materialCost":0.55,"laborShipExtra":0.3,"why":"Bleibende Holzkarte statt Papier + sofort polsternd verpackt","bestseller":true}]},{"id":"p5","number":14,"name":"Personalisierte Weinbox & Geschenkset","shortName":"Weinbox-Set","category":"Holz, Glas & H10-Deko","imageAsset":"assets/p5.jpg","imageAlt":"Naturholz-Weinbox mit CO2-graviertem Schiebedeckel, Holzwolle, 2 gravierten Holz-Untersetzern und Edelstahl-Flaschenöffner","imageCaption":"Konzeptbild: 1er-/3er-Holz-Weinbox mit CO2-Schiebedeckelgravur, Natur-Holzwolle, Untersetzern & Edelstahl-Öffner","machines":["CO2-Laser","Faserlaser"],"basePrice":12.9,"baseSummary":"1er-Weinbox mit CO2-graviertem Schiebedeckel (ohne Alkohol)","baseMaterialCost":3.5,"baseLaborShipping":4.9,"sourcingNote":"EU-Weinboxen aus PL/CZ (BOX4WINE / Holzschachteln.de) – kein Alkohol-Handling/Jugendschutz nötig.","topBenchmarkSummary":"B0CFV1K6WH: 26,99 € + 4,99 € Versand (0 € Upsell) · Etsy bis 76,71 €","benchmarks":[{"asin":"B0CFV1K6WH","label":"B0CFV1K6WH","detail":"26,99 € + 4,99 € Versand (31,98 €, 0 € Upsell)"},{"label":"Etsy-Benchmark","detail":"Personalisierte 3er-Hochzeitstag-Weinboxen bis 76,71 €"}],"tiers":[{"id":"ausfuehrung","label":"Ausführung der Weinbox","bestsellerId":"1er","options":[{"id":"1er","label":"1er-Weinbox Standard","price":0,"materialCost":0,"laborShipExtra":0,"why":"Attraktiver 12,90-€-Einstieg weit unter 26,99 € Konkurrenz"},{"id":"3er","label":"3er-Zeitkapsel „1., 5. & 10. Hochzeitstag“","price":12.9,"materialCost":3.8,"laborShipExtra":1.2,"why":"Starke Hochzeits-Story mit enormer Zahlungsbereitschaft"}]}],"addons":[{"id":"innen","label":"Innendeckel-Widmung","price":4.9,"materialCost":0,"laborShipExtra":0.6,"why":"Überraschung beim Aufschieben des Deckels (~0 € EK)","bestseller":true},{"id":"verschluss","label":"Metallverschluss + Natur-Holzwolle","price":3.9,"materialCost":0.7,"laborShipExtra":0.4,"why":"Flasche liegt sicher und edel gebettet","bestseller":true},{"id":"untersetzer","label":"2× gravierte Untersetzer + Flaschenanhänger","price":4.9,"materialCost":0.8,"laborShipExtra":0.5,"why":"Abgestimmtes Genuss-Set aus einem Guss","bestseller":true},{"id":"oeffner","label":"Faserlaser-Edelstahl-Flaschenöffner","price":6.9,"materialCost":1.6,"laborShipExtra":0.5,"why":"Langlebiges Metall-Accessoire mit Datum & Initialen","bestseller":true},{"id":"holzkarte","label":"Gravierte Holz-Grußkarte","price":3.9,"materialCost":0.45,"laborShipExtra":0.3,"why":"Persönliche Karte im passenden Holz-Look"}]},{"id":"p6","number":15,"name":"Personalisiertes Schlüsselbrett (Eiche/Walnuss + Partner-Anhänger)","shortName":"Schlüsselbrett","category":"Holz, Glas & H10-Deko","imageAsset":"assets/p6.jpg","imageAlt":"Massives Eiche-Schlüsselbrett mit Briefablage, 6 schwarzen Haken, gelaserter Skyline und 2 Edelstahl-Schlüsselanhängern","imageCaption":"Konzeptbild: Eiche-Schlüsselbrett mit Ablage, 6 Haken, Skyline-Gravur & 2 passenden Faserlaser-Edelstahl-Anhängern","machines":["CO2-Laser","Faserlaser","UV-Drucker"],"basePrice":12.9,"baseSummary":"Kompaktes Echtholz-Brett, 4 Haken, CO2-Textgravur (Familienname / Einzugsdatum)","baseMaterialCost":2.9,"baseLaborShipping":4.7,"sourcingNote":"Hohes Differenzierungspotenzial: Wettbewerb (B0B2R4TCWG) nimmt nur +2 € für Motive und verschenkt alle funktionalen Add-ons.","topBenchmarkSummary":"B0B2R4TCWG: 18,99 € + 4,99 € Versand (nur +2 € Motiv-Aufpreis)","benchmarks":[{"asin":"B0B2R4TCWG","label":"B0B2R4TCWG","detail":"18,99 € + 4,99 € Versand (nur +2 € Motiv, keine Add-ons)"}],"tiers":[{"id":"size","label":"Größe & Funktion","bestsellerId":"ablage","options":[{"id":"4h","label":"4 Haken Kompakt","price":0,"materialCost":0,"laborShipExtra":0,"why":"Ideal für 1–2-Personen-Haushalt als Einstieg"},{"id":"6h","label":"6 Haken + größere Breite","price":4.9,"materialCost":1,"laborShipExtra":0.4,"why":"Platz für Auto-, Haus-, Keller- und Zweitschlüssel"},{"id":"ablage","label":"6 Haken + Brief-/Geldbörsen-Ablage","price":6.9,"materialCost":1.8,"laborShipExtra":0.6,"why":"Echter Alltags-Nutzen im Flur für Post, Geldbeutel & Brille"}]},{"id":"keys","label":"Passende Faserlaser-Schlüsselanhänger","bestsellerId":"2er","options":[{"id":"0","label":"Ohne Anhänger","price":0,"materialCost":0,"laborShipExtra":0,"why":"Reines Wandbrett"},{"id":"2er","label":"+2 Faserlaser-Partner-Anhänger","price":7.9,"materialCost":2,"laborShipExtra":0.6,"why":"Sofort komplettes Einzugs- oder Paar-Set im selben Design"},{"id":"4er","label":"+4 Familien-Anhänger","price":12.9,"materialCost":3.8,"laborShipExtra":0.9,"why":"Jedes Familienmitglied bekommt seinen eigenen Haken & Anhänger"}]}],"addons":[{"id":"skyline","label":"Wunsch-Skyline / Koordinaten / 3D-Acryl","price":3.9,"materialCost":0.3,"laborShipExtra":0.6,"why":"Heimatstadt-Skyline oder 3D-Spiegelacryl als Blickfang","bestseller":true},{"id":"plakette","label":"Gebürstete Edelstahl-Plakette (Faserlaser)","price":5.9,"materialCost":1.1,"laborShipExtra":0.6,"why":"Edler Materialmix aus Eiche/Walnuss & gebürstetem Metall"},{"id":"kraftbox","label":"Gravierte Geschenkbanderole / Kraftbox","price":3.9,"materialCost":0.9,"laborShipExtra":0.3,"why":"Sofort bereit zur Einweihungsparty"}]},{"id":"p7","number":16,"name":"3D-Hochzeits-Gästebuch-Rahmen","shortName":"Gästebuch","category":"Holz, Glas & H10-Deko","imageAsset":"assets/p7.jpg","imageAlt":"3D-Holz-Acryl-Hochzeits-Gästebuch-Rahmen mit gravierten Holz-Herzen, Spiegelacryl-Namen, Tischaufsteller und Herz-Box","imageCaption":"Konzeptbild: 3D-Gästebuch-Rahmen mit Spiegelacryl-Namen, Tischaufsteller, Herz-Aufbewahrungsbox & Holz-Feinlinern","machines":["CO2-Laser"],"basePrice":14.9,"baseSummary":"25×20 cm Holz-Acryl-Rahmen, Namen & Datum, 30 Holz-Herzen (Standesamt-Größe)","baseMaterialCost":3.4,"baseLaborShipping":5.2,"sourcingNote":"100 % Inhouse auf CO2-Laser aus EU-Sperrholz & Acrylplatten; natürliche Gästezahl-Staffel sorgt für extrem hohe Upgrade-Quote.","topBenchmarkSummary":"B0CRWM47VC: 34,99 → 56,94 € · B092QGZMND: 4,8★ (Stockout) · Etsy bis 97,58 €","benchmarks":[{"asin":"B092QGZMND","label":"B092QGZMND","detail":"4,8★, aktuell Stockout – offene Nachfrage-Lücke"},{"asin":"B0CRWM47VC","label":"B0CRWM47VC","detail":"34,99 → 56,94 €"},{"label":"Etsy-Benchmark","detail":"Große 3D-Gästebuch-Sets mit Box & Ständer bis 97,58 €"}],"tiers":[{"id":"guests","label":"Gästezahl / Herz-Staffel","bestsellerId":"m60","options":[{"id":"s30","label":"Small · 30 Herzen (Standesamt)","price":0,"materialCost":0,"laborShipExtra":0,"why":"Kleine Feier / Lockpreis unter 15 €"},{"id":"m60","label":"Medium · 60 Herzen (klassische Hochzeit)","price":9.9,"materialCost":1.6,"laborShipExtra":0.9,"why":"Natürlicher Bedarf bei 50–70 Hochzeitsgästen"},{"id":"l100","label":"Large · 100 Herzen (große Feier)","price":17.9,"materialCost":3.1,"laborShipExtra":1.5,"why":"Großer Erinnerungsrahmen für große Hochzeiten"}]}],"addons":[{"id":"spiegel","label":"Sonderform / Silber-Spiegelacryl-Namen","price":4.9,"materialCost":0.7,"laborShipExtra":0.6,"why":"Edler 3D-Glanzeffekt in der Rahmenmitte"},{"id":"aufsteller","label":"Gravierter Holz-Tischaufsteller","price":4.9,"materialCost":0.8,"laborShipExtra":0.4,"why":"Rahmen steht sicher auf dem Gästebuch-Tisch","bestseller":true},{"id":"herzbox","label":"Herz-Aufbewahrungsbox + „Bitte unterschreiben“-Schild","price":7.9,"materialCost":1.4,"laborShipExtra":0.7,"why":"Kein Chaos am Tisch – Gäste wissen sofort, was zu tun ist","bestseller":true},{"id":"stifte","label":"2× nicht-ausblutende Holz-Feinliner","price":2.9,"materialCost":0.7,"laborShipExtra":0.1,"why":"Verhindert verschmierte Unterschriften auf Naturholz"}]},{"id":"p8","number":17,"name":"Personalisiertes Holz-Fotoboard","shortName":"Fotoboard","category":"Holz, Glas & H10-Deko","imageAsset":"assets/p8.jpg","imageAlt":"Dickes Echtholz-Fotoboard mit UV-Farbfoto auf warmweißem LED-Holzsockel mit Widmung und dezenter NFC-Gravur","imageCaption":"Konzeptbild: Echtholz-Fotoboard mit deckendem Weiß-UV-Druck, LED-Widmungssockel & passivem NFC-Song-Chip","machines":["UV-Drucker","CO2-Laser"],"basePrice":11.9,"baseSummary":"15×10 cm Echtholz, hochauflösender UV-Druck mit deckendem Weiß + Text","baseMaterialCost":1.8,"baseLaborShipping":4.3,"sourcingNote":"Live-Benchmark B0DQ5BWFKZ beweist +87 % Upsell-Sprung allein über Größe & Aufsteller – Urtrade toppt das mit LED, Rückseitengravur & NFC.","topBenchmarkSummary":"B0DQ5BWFKZ: 15,99 → 29,97 € (+87 %) · B0CRWM47VC: 34,99 → 56,94 €","benchmarks":[{"asin":"B0DQ5BWFKZ","label":"B0DQ5BWFKZ","detail":"15,99 → 29,97 € (+87 % über Größe +8,99 € & Aufsteller +4,99 €)"},{"asin":"B0CRWM47VC","label":"B0CRWM47VC","detail":"34,99 → 56,94 €"}],"tiers":[{"id":"format","label":"Format & Holzstärke","bestsellerId":"m","options":[{"id":"s","label":"Small 15×10 cm","price":0,"materialCost":0,"laborShipExtra":0,"why":"Kompakter Einstieg für Schreibtisch oder Nachttisch"},{"id":"m","label":"Medium 20×15 cm","price":5.9,"materialCost":1,"laborShipExtra":0.4,"why":"Ausgewogene Geschenkgröße mit klaren Bilddetails"},{"id":"l","label":"Large 30×20 cm Premium-Stärke","price":11.9,"materialCost":2.3,"laborShipExtra":0.8,"why":"Wand- & Sideboard-Statement mit spürbarem Gewicht"}]},{"id":"stand","label":"Präsentation & Licht","bestsellerId":"led","options":[{"id":"ohne","label":"Ohne Ständer","price":0,"materialCost":0,"laborShipExtra":0,"why":"Zum Anlehnen oder Aufhängen"},{"id":"holz","label":"Gefräster Echtholz-Aufsteller","price":4.9,"materialCost":1.1,"laborShipExtra":0.3,"why":"Sofort aufstellbar (belegt bei B0DQ5BWFKZ mit +4,99 €)"},{"id":"led","label":"LED-Holzsockel + Widmungszeile","price":9.9,"materialCost":3.8,"laborShipExtra":0.7,"why":"Setzt das Holz-Fotoboard abends warmweiß in Szene"}]}],"addons":[{"id":"back","label":"Verdeckte CO2-Rückseitengravur","price":4.9,"materialCost":0,"laborShipExtra":0.6,"why":"Persönlicher Brief auf der Rückseite (~0 € Material-EK)","bestseller":true},{"id":"nfc","label":"Passiver NFC-Song-Chip","price":4.9,"materialCost":0.3,"laborShipExtra":0.4,"why":"Cent-Artikel ohne Akku: Handy dranhalten spielt den Paar-Song"},{"id":"box","label":"Gravierte Magnet-Geschenkbox","price":5.9,"materialCost":1.6,"laborShipExtra":0.4,"why":"Hochwertige Übergabe ohne Extra-Verpackung"}]},{"id":"p9","number":18,"name":"„12 Dates“-Holz-Date-Box mit gravierten Coins","shortName":"Date-Box","category":"Holz, Glas & H10-Deko","imageAsset":"assets/p9.jpg","imageAlt":"Geöffnete gravierte Holz-Schatzkiste mit Schiebedeckel gefüllt mit lasergravierten Holz-Date-Coins und 2 Holz-Entscheidungswürfeln","imageCaption":"Konzeptbild: CO2-gravierte Holz-Schatzkiste („Unsere 12 Dates“) mit lasergravierten Date-Coins & Entscheidungs-Würfeln","machines":["CO2-Laser","UV-Drucker","Faserlaser"],"basePrice":10.9,"baseSummary":"Personalisierter Leinenbeutel / Mini-Box + 12 gravierte Holz-Date-Coins","baseMaterialCost":1.5,"baseLaborShipping":4.1,"sourcingNote":"Riesiger Massenvolumen-Beleg: B0DQM4JX9P verkauft 4.000+/Monat als unpersonalisierte Papierkarten – Urtrade liefert langlebiges Holz + Personalisierung.","topBenchmarkSummary":"B0DQM4JX9P: 16,90 €, 4.000+/Monat (Papier, 0 % Personalisierung)","benchmarks":[{"asin":"B0DQM4JX9P","label":"B0DQM4JX9P","detail":"16,90 €, 4.000+/Monat – reine Papierkarten ohne Personalisierung"}],"tiers":[{"id":"coins","label":"Coin-Umfang (1 Jahr voller Dates)","bestsellerId":"c24","options":[{"id":"c12","label":"12 Coins · 1 Date/Monat","price":0,"materialCost":0,"laborShipExtra":0,"why":"Klickstarker Einstieg unter 11 €"},{"id":"c24","label":"24 Coins · alle 2 Wochen","price":5.9,"materialCost":0.7,"laborShipExtra":0.5,"why":"Doppelter Spielspaß für nur +5,90 €"},{"id":"c52","label":"52 Coins · 1 Jahr voller Dates","price":11.9,"materialCost":1.6,"laborShipExtra":1,"why":"Jede Woche ein gemeinsames Date – starkes Jahresgeschenk"}]}],"addons":[{"id":"kiste","label":"Edle Holz-Schatzkiste mit Schiebedeckel","price":6.9,"materialCost":2.1,"laborShipExtra":0.6,"why":"Macht aus dem Beutel ein hochwertiges Wohnzimmer-Objekt","bestseller":true},{"id":"themen","label":"+10 Themen-Coins nach Wahl","price":4.9,"materialCost":0.4,"laborShipExtra":0.4,"why":"Outdoor, Kulinarik, Zuhause oder Wellness gezielt ergänzen"},{"id":"wunsch","label":"+5 eigene Wunsch-Coins","price":4.9,"materialCost":0.3,"laborShipExtra":0.6,"why":"Eigene Insider-Ideen & persönliche Gutscheine eingraviert"},{"id":"wuerfel","label":"2× gravierte Entscheidungs-Würfel","price":5.9,"materialCost":0.9,"laborShipExtra":0.5,"why":"Perfekte Ergänzung für „Wer kocht?“ / „Was schauen wir?“","bestseller":true},{"id":"gutschein","label":"Faserlaser-Metall-Gutschein-Karte","price":6.9,"materialCost":0.9,"laborShipExtra":0.4,"why":"Goldenes Ticket für ein besonderes Haupt-Date"},{"id":"express","label":"24h-Express-Fertigung","price":4.9,"materialCost":0,"laborShipExtra":0.5,"why":"Saisonaler Last-Minute-Retter (Valentinstag, Jahrestag, Weihnachten)"}]},{"id":"p19","number":19,"name":"Personalisierte Holz-Geldgeschenk-Box Hochzeit","shortName":"Geldgeschenk-Box","category":"Holz, Glas & H10-Deko","imageAsset":"assets/p4.jpg","imageAlt":"Holz-Geldgeschenk-Box zur Hochzeit mit Gravur (Vorschau: Holzkiste)","imageCaption":"Vorschau mit Holzkisten-Konzeptbild","machines":["CO2-Laser","UV-Drucker","Faserlaser"],"basePrice":10.9,"baseSummary":"Box S (16×12×7 cm), Birke/Kiefer aus EU, inkl. CO2-Deckelgravur","baseMaterialCost":2.7,"baseLaborShipping":4.8,"sourcingNote":"Holzbox-Rohling mit CO2-Gravur; Konfigurator-Stufen hier analog zur Holz-Erinnerungsbox gerechnet.","topBenchmarkSummary":"B07N8Y4YD3: 24,95 → 35,85 € (Schloss +4,95 €) · B0FS59VPGX: 32,95 €","benchmarks":[{"asin":"B07N8Y4YD3","label":"B07N8Y4YD3","detail":"24,95 → 35,85 € (inkl. Versand, Schloss +4,95 €)"},{"asin":"B0FS59VPGX","label":"B0FS59VPGX","detail":"32,95 € (0 € Konfigurator-Upsell)"}],"tiers":[{"id":"size","label":"Kistengröße (S → M → XL)","bestsellerId":"m","options":[{"id":"s","label":"S 16×12×7 cm (Geldgeschenk-Box)","price":0,"materialCost":0,"laborShipExtra":0,"why":"Perfekt für Geldscheine, Gutscheine & Schmuck"},{"id":"m","label":"M 30×20×14 cm (Hochzeitskiste)","price":8.9,"materialCost":2.5,"laborShipExtra":0.9,"why":"Klassisches Erinnerungskisten-Format – stärkster Warenkorb-Hebel"},{"id":"xl","label":"XL 40×30×14 cm (Album & Schleier)","price":14.9,"materialCost":4.8,"laborShipExtra":1.5,"why":"Platz für Fotoalbum, Baby-Set oder Braut-Accessoires"}]},{"id":"lid","label":"Innendeckel-Veredelung (USP)","bestsellerId":"uv-foto","options":[{"id":"none","label":"Ohne Innendeckel-Veredelung","price":0,"materialCost":0,"laborShipExtra":0,"why":"Schlichter Naturholz-Innenraum"},{"id":"co2","label":"CO2-Widmung / Gedicht","price":4.9,"materialCost":0,"laborShipExtra":0.7,"why":"Hohe Emotionalität beim Aufklappen (~0 € Material-EK)"},{"id":"uv-foto","label":"UV-Farbfotodruck im Innendeckel","price":6.9,"materialCost":0.35,"laborShipExtra":0.8,"why":"Bietet keiner der geprüften Holzkisten-Wettbewerber"}]}],"addons":[{"id":"inlay","label":"CO2-Geldgeschenk-/Fächer-Inlay","price":4.9,"materialCost":0.8,"laborShipExtra":0.6,"why":"Sofort verschenkfertiges Geldgeschenk aus 3–4 mm Sperrholz"},{"id":"schloss","label":"Metall-Schnappverschluss Gold/Schwarz","price":4.9,"materialCost":0.6,"laborShipExtra":0.5,"why":"Sichtbare Wertigkeit (Marktbeleg LAUBLUST +4,95 €)","bestseller":true},{"id":"untersetzer","label":"2× gravierte Untersetzer","price":4.9,"materialCost":0.8,"laborShipExtra":0.4,"why":"Passendes Begleit-Set im identischen Hochzeitsdesign"},{"id":"ringbox","label":"Mini-Ringbox-Add-on","price":6.9,"materialCost":1.6,"laborShipExtra":0.5,"why":"Hebt das Set in die Premium-Hochzeitsklasse"},{"id":"karte-wolle","label":"3-mm-Holz-Glückwunschkarte + Holzwolle","price":3.9,"materialCost":0.55,"laborShipExtra":0.3,"why":"Bleibende Holzkarte statt Papier + sofort polsternd verpackt","bestseller":true}]}],"PRODUCT_COMPETITORS":{"p1":[{"asin":"B0CVL3VR2K","price":"19,99 → 44,92 €","note":"Maverton Spotify LED Acrylglas mit Foto & QR-Code"},{"asin":"B0CH3JSCDN","price":"9,90 → 32,50 €","note":"Personalisierte Acryl-Song-Plaque (Lockpreis-Benchmark)"}],"p10":[{"asin":"B0DTV3BF9G","price":"15,98 € Basis","note":"Acryl-Schallplatte / Vinyl-Optik Fotolampe"}],"p11":[{"asin":"B0CXDLJV9N","price":"17,99 €","note":"Personalisierte LED-Acryl-Fotocollage"},{"asin":"B0CJ33L8J9","price":"17,99 €","note":"Acryl-Collage Fotolampe mit Holzsockel"}],"p12":[{"asin":"B09MYGPCVH","price":"39,99 €","note":"Herz-Fotolampe auf LED-Sockel (Premium-Preispunkt)"},{"asin":"B0HLSNW3WK","price":"6,99 € Lockpreis","note":"Herz-Acryl-Aufsteller (Einstiegs-Benchmark)"}],"p13":[{"asin":"B0DVLPG4HR","price":"22,99 €","note":"Oma & Opa / Familien-Acryl-Fotolampe"},{"asin":"B0CRZCVRRX","price":"22,99 €","note":"Familien-Stammbaum LED-Fotolampe"}],"p14":[{"asin":"B0DJFHNYBD","price":"18,99 €","note":"Maverton Personalisiertes Geldgeschenk Hochzeit (Acryl)"},{"asin":"B0CT61D2B1","price":"24,90 €","note":"Geldgeschenk Hochzeit personalisiertes Acrylglas"}],"p2":[{"asin":"B09QD11JWM","price":"16,99 €","note":"Personalisierte Sternenkarte auf Acryl mit Holzsockel"},{"asin":"B0DTTZKYZ7","price":"15,98 €","note":"LED-Sternenhimmel Acryl-Aufsteller"}],"p15":[{"asin":"B0CS6V2WP8","price":"13,98 €","note":"Massiv-Acrylblock mit Stadtkarte & Koordinaten"},{"asin":"B0DWMZXW3X","price":"13,99 €","note":"„Wo alles begann“ Acrylblock personalisiert"}],"p16":[{"asin":"B0D6YSM5CB","price":"34,90 €","note":"Erlenholz-Baumscheibe mit personalisierter Foto-Gravur"}],"p17":[{"asin":"B0CG9RMP84","price":"19,90 €","note":"Lackglas-Windlicht mit persönlicher Gravur"},{"asin":"B0BHYV4KP9","price":"24,95 €","note":"Personalisiertes Windlicht Familie / Paar"}],"p18":[{"asin":"B0GYSP92DZ","price":"21,90 €","note":"Graviertes Weingläser-Set mit Geschenkverpackung"}],"p3":[{"asin":"B0CFF8XJ3C","price":"14,99 €","note":"Edelstahl-Schlüsselanhänger mit Gravur"},{"asin":"B0DHPJS4W9","price":"5,95 € Lockpreis","note":"Personalisierter Schlüsselanhänger (Einstiegs-Benchmark)"}],"p4":[{"asin":"B0FS59VPGX","price":"32,95 €","note":"Personalisierte Holz-Erinnerungs- & Hochzeitskiste"},{"asin":"B0BT1PV4YX","price":"29,95 €","note":"Gravierte Walnussholz-Box zur Hochzeit"}],"p5":[{"asin":"B0CFV1K6WH","price":"26,99 €","note":"Personalisierte Holz-Weinbox mit Gravur"}],"p6":[{"asin":"B0B2R4TCWG","price":"18,99 €","note":"Personalisiertes Holz-Schlüsselbrett mit Gravur"}],"p7":[{"asin":"B0CRWM47VC","price":"34,99 €","note":"Holz-Hochzeits-Gästebuch / Bilderrahmen personalisiert"}],"p8":[{"asin":"B0DQ5BWFKZ","price":"15,99 €","note":"Personalisiertes Holz-Fotoboard mit Klammern"},{"asin":"B0CRWM47VC","price":"34,99 €","note":"Hochwertiger Holz-Fotorahmen personalisiert"}],"p9":[{"asin":"B0DQM4JX9P","price":"16,90 €","note":"Date-Night-Box (Wettbewerb: unpersonalisierte Papierkarten)"}],"p19":[{"asin":"B0F2N4MCCB","price":"13,99 €","note":"Herz & Heim Holz-Schatztruhe für Geldgeschenke mit Gravur"},{"asin":"B0BT1PV4YX","price":"29,95 €","note":"Gravierte Walnussholz-Hochzeitsbox (Premium-Anker)"}]}};
+    var STANDFUSS_MATRIX = CATALOG_DATA.STANDFUSS_MATRIX;
+    var ALL_PRODUCTS = CATALOG_DATA.ALL_PRODUCTS;
+    var PRODUCT_COMPETITORS = CATALOG_DATA.PRODUCT_COMPETITORS;
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function eur(value) {
+      return Number(value).toFixed(2).replace(".", ",") + " €";
+    }
+
+    function newCat(p) {
+      if (p.category === "Acryl & LED-Schilder") return "Acryl & LED";
+      if (p.category === "Metall / Faserlaser") return "Metall";
+      if (p.id === "p17" || p.id === "p18") return "Glas";
+      return "Holz & Geschenkboxen";
+    }
+
+    var CAT_ORDER = ["Acryl & LED", "Holz & Geschenkboxen", "Glas", "Metall"];
+    var ORDERED = [];
+    CAT_ORDER.forEach(function (c) {
+      ALL_PRODUCTS.forEach(function (p) {
+        if (newCat(p) === c) ORDERED.push(p);
+      });
+    });
+
+    function calcProductSummary(p, tierSel, addonSel) {
+      var upgradeSum = 0;
+      var extraMat = 0;
+      var extraLabor = 0;
+      p.tiers.forEach(function (tier) {
+        var chosen = tier.options.find(function (o) { return o.id === tierSel[tier.id]; }) || tier.options[0];
+        upgradeSum += chosen.price;
+        extraMat += chosen.materialCost;
+        extraLabor += chosen.laborShipExtra;
+      });
+      p.addons.forEach(function (addon) {
+        if (addonSel[addon.id]) {
+          upgradeSum += addon.price;
+          extraMat += addon.materialCost;
+          extraLabor += addon.laborShipExtra;
+        }
+      });
+      var totalBrutto = p.basePrice + upgradeSum;
+      var nettoVK = totalBrutto / 1.19;
+      var amazonFee = totalBrutto * 0.15;
+      var materialTotal = p.baseMaterialCost + extraMat;
+      var laborShipTotal = p.baseLaborShipping + extraLabor;
+      var db1 = nettoVK - amazonFee - materialTotal - laborShipTotal;
+      var db1Pct = nettoVK > 0 ? (db1 / nettoVK) * 100 : 0;
+      return {
+        upgradeSum: upgradeSum,
+        totalBrutto: totalBrutto,
+        nettoVK: nettoVK,
+        amazonFee: amazonFee,
+        materialTotal: materialTotal,
+        laborShipTotal: laborShipTotal,
+        db1: db1,
+        db1Pct: db1Pct
+      };
+    }
+
+    function getPresetState(p, preset) {
+      var tiers = {};
+      var addons = {};
+      p.tiers.forEach(function (t) {
+        if (preset === "basis") tiers[t.id] = t.options[0].id;
+        else if (preset === "bestseller") tiers[t.id] = t.bestsellerId;
+        else tiers[t.id] = t.options[t.options.length - 1].id;
+      });
+      p.addons.forEach(function (a) {
+        if (preset === "basis") addons[a.id] = false;
+        else if (preset === "bestseller") addons[a.id] = Boolean(a.bestseller);
+        else addons[a.id] = true;
+      });
+      return { tiers: tiers, addons: addons };
+    }
+
+    var STATS = ORDERED.map(function (p) {
+      var b = getPresetState(p, "bestseller");
+      var m = getPresetState(p, "max");
+      return {
+        p: p,
+        best: calcProductSummary(p, b.tiers, b.addons),
+        max: calcProductSummary(p, m.tiers, m.addons)
+      };
+    });
+
+    function statOf(id) {
+      return STATS.find(function (s) { return s.p.id === id; });
+    }
+
+    var state = {
+      tab: "Alle",
+      machine: "Alle",
+      sortKey: "nr",
+      selectedProductId: null,
+      tiers: {},
+      addons: {},
+      preset: "bestseller",
+      names: "",
+      date: "",
+      dedication: "",
+      compareOpen: false
+    };
+
+    function openProduct(id, pushHash) {
+      var p = ALL_PRODUCTS.find(function (x) { return x.id === id; });
+      if (!p) return;
+      var st = getPresetState(p, "bestseller");
+      state.selectedProductId = id;
+      state.tiers = st.tiers;
+      state.addons = st.addons;
+      state.preset = "bestseller";
+      state.names = "";
+      state.date = "";
+      state.dedication = "";
+      if (pushHash !== false) {
+        try { window.location.hash = "#" + id; } catch (e) {}
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function closeProduct(pushHash) {
+      state.selectedProductId = null;
+      if (pushHash !== false) {
+        try { history.pushState(null, "", window.location.pathname + window.location.search); } catch (e) { window.location.hash = ""; }
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    window.addEventListener("hashchange", function () {
+      var h = (window.location.hash || "").replace(/^#/, "");
+      if (h && ALL_PRODUCTS.some(function (p) { return p.id === h; })) {
+        if (state.selectedProductId !== h) openProduct(h, false);
+      } else if (state.selectedProductId) {
+        closeProduct(false);
+      }
+    });
+
+    function renderOverview() {
+      var counts = { "Acryl & LED": 0, "Holz & Geschenkboxen": 0, "Glas": 0, "Metall": 0 };
+      ORDERED.forEach(function (p) { counts[newCat(p)] += 1; });
+
+      var tabs = [{ value: "Alle", label: "Alle (" + ORDERED.length + ")" }]
+        .concat(CAT_ORDER.map(function (c) { return { value: c, label: c + " (" + counts[c] + ")" }; }))
+        .concat([{ value: "Standfuß-Matrix", label: "Standfuß-Matrix (" + STANDFUSS_MATRIX.length + ")" }]);
+
+      var visible = ORDERED.filter(function (p) {
+        return (state.tab === "Alle" || newCat(p) === state.tab) &&
+               (state.machine === "Alle" || p.machines.indexOf(state.machine) !== -1);
+      });
+
+      function avg(fn) {
+        return STATS.reduce(function (a, s) { return a + fn(s); }, 0) / STATS.length;
+      }
+
+      var tableRows = STATS.slice().sort(function (a, b) {
+        if (state.sortKey === "lock") return a.p.basePrice - b.p.basePrice;
+        if (state.sortKey === "best") return b.best.totalBrutto - a.best.totalBrutto;
+        if (state.sortKey === "db1") return b.best.db1 - a.best.db1;
+        return 0;
+      });
+
+      var html = "";
+      html += '<header class="page-header">';
+      html += '<h1 class="page-title">Urtrade Produkt- &amp; Upgrade-Katalog</h1>';
+      html += '<p class="page-summary">19 Konzepte (Acryl &amp; LED, Holz &amp; Geschenkboxen, Glas, Metall) · Lockpreis (~10 €) → 25–38 €+ · Alle Produktbilder &amp; Amazon.de-Wettbewerbsvergleiche</p>';
+      html += '</header>';
+
+      html += '<section class="section">';
+      html += '<div class="metrics-grid">';
+      html += '<div class="metric-card"><div class="metric-val">' + ORDERED.length + '</div><div class="metric-label">Produkte</div></div>';
+      html += '<div class="metric-card"><div class="metric-val">' + eur(avg(function (s) { return s.p.basePrice; })) + '</div><div class="metric-label">Ø Lockpreis</div></div>';
+      html += '<div class="metric-card"><div class="metric-val">' + eur(avg(function (s) { return s.best.totalBrutto; })) + '</div><div class="metric-label">Ø Bestseller-Warenkorb</div></div>';
+      html += '<div class="metric-card"><div class="metric-val">~' + eur(avg(function (s) { return s.best.db1; })) + '</div><div class="metric-label">Ø geschätzter DB1</div></div>';
+      html += '</div>';
+
+      html += '<div class="segmented" role="tablist">';
+      tabs.forEach(function (t) {
+        html += '<button type="button" class="seg-btn' + (state.tab === t.value ? ' active' : '') + '" data-tab="' + esc(t.value) + '">' + esc(t.label) + '</button>';
+      });
+      html += '</div>';
+
+      if (state.tab !== "Standfuß-Matrix") {
+        html += '<div class="segmented">';
+        ["Alle", "UV-Drucker", "CO2-Laser", "Faserlaser"].forEach(function (m) {
+          html += '<button type="button" class="seg-btn' + (state.machine === m ? ' active' : '') + '" data-machine="' + esc(m) + '">' + esc(m) + '</button>';
+        });
+        html += '</div>';
+      }
+      html += '</section>';
+
+      if (state.tab === "Standfuß-Matrix") {
+        html += '<section class="section">';
+        html += '<h2 class="section-heading">Standfuß- &amp; LED-Sockel-Matrix (' + STANDFUSS_MATRIX.length + ' Typen)</h2>';
+        html += '<div class="table-wrap"><table><thead><tr><th>#</th><th>Standfuß-Typ</th><th>Aufpreis</th><th>EU-EK-Richtwert</th><th>Kundennutzen</th></tr></thead><tbody>';
+        STANDFUSS_MATRIX.forEach(function (m) {
+          html += '<tr><td>' + esc(m.nr) + '</td><td class="strong">' + esc(m.typ) + '</td><td class="num">' + esc(m.aufpreis) + '</td><td>' + esc(m.ek) + '</td><td>' + esc(m.nutzen) + '</td></tr>';
+        });
+        html += '</tbody></table></div>';
+        html += '<div class="callout"><strong>Compliance:</strong> LED-Sockel mit Elektronik: CE-Kennzeichnung, RoHS-Konformität und WEEE-Registrierung (stiftung ear) vor dem Verkauf in DE prüfen.</div>';
+        html += '</section>';
+      } else {
+        html += '<section class="section">';
+        html += '<h2 class="section-heading">' + esc(state.tab === "Alle" ? "Alle Produkte" : state.tab) + ' · ' + visible.length + '</h2>';
+        if (visible.length === 0) {
+          html += '<p class="small">Keine Produkte für diese Filterkombination.</p>';
+        } else {
+          html += '<div class="product-grid">';
+          visible.forEach(function (p) {
+            var s = statOf(p.id);
+            html += '<article class="card clickable" data-open="' + esc(p.id) + '">';
+            html += '<div class="img-wrap"><img src="' + esc(p.imageAsset) + '" alt="' + esc(p.imageAlt) + '" loading="lazy"></div>';
+            html += '<div class="small">' + esc(newCat(p) + " · " + p.machines.join(" + ")) + '</div>';
+            html += '<div class="strong">' + esc(p.name) + '</div>';
+            html += '<div class="price-line">' + esc(eur(p.basePrice) + " → " + eur(s.best.totalBrutto)) + '</div>';
+            html += '<div class="small">Geschätzter DB1: ~' + esc(eur(s.best.db1)) + '</div>';
+            html += '<button type="button" class="btn btn-primary" data-open="' + esc(p.id) + '">Produkt &amp; Konfigurator öffnen →</button>';
+            html += '</article>';
+          });
+          html += '</div>';
+        }
+        html += '</section>';
+
+        html += '<section class="section">';
+        html += '<details class="collapsible"' + (state.compareOpen ? ' open' : '') + ' id="compareDetails">';
+        html += '<summary><span>Gesamt-Vergleich (' + tableRows.length + ' Produkte)</span><span class="small">Auf-/Zuklappen ▾</span></summary>';
+        html += '<div style="margin: 14px 0 12px; max-width: 320px;">';
+        html += '<label class="small" for="sortSelect" style="display:block;margin-bottom:4px;">Sortieren nach</label>';
+        html += '<select id="sortSelect" class="select-input">';
+        [
+          { value: "nr", label: "Kategorie" },
+          { value: "lock", label: "Lockpreis (aufsteigend)" },
+          { value: "best", label: "Bestseller-Warenkorb (absteigend)" },
+          { value: "db1", label: "DB1 (absteigend)" }
+        ].forEach(function (opt) {
+          html += '<option value="' + opt.value + '"' + (state.sortKey === opt.value ? ' selected' : '') + '>' + esc(opt.label) + '</option>';
+        });
+        html += '</select></div>';
+        html += '<div class="table-wrap"><table><thead><tr><th>Produkt</th><th>Kategorie</th><th class="num">Lockpreis</th><th class="num">Bestseller</th><th class="num">Max</th><th class="num">DB1 (Einsch.)</th><th></th></tr></thead><tbody>';
+        tableRows.forEach(function (s) {
+          html += '<tr>';
+          html += '<td class="strong">' + esc(s.p.name) + '</td>';
+          html += '<td>' + esc(newCat(s.p)) + '</td>';
+          html += '<td class="num">' + esc(eur(s.p.basePrice)) + '</td>';
+          html += '<td class="num">' + esc(eur(s.best.totalBrutto)) + '</td>';
+          html += '<td class="num">' + esc(eur(s.max.totalBrutto)) + '</td>';
+          html += '<td class="num">' + esc(eur(s.best.db1)) + '</td>';
+          html += '<td><button type="button" class="btn btn-quiet" style="min-height:36px;padding:6px 12px;" data-open="' + esc(s.p.id) + '">Öffnen →</button></td>';
+          html += '</tr>';
+        });
+        html += '</tbody></table></div>';
+        html += '</details></section>';
+      }
+
+      html += '<footer class="sources-footer">Quellen: Amazon.de-Referenz-ASINs (Stand 20.12.2026, belegt) · EK-, Margen- &amp; DB1-Werte: kalkulatorische Einschätzung · Temporäre Vorschau bis 28.12.2026</footer>';
+
+      appEl.innerHTML = html;
+
+      appEl.querySelectorAll("[data-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.tab = btn.getAttribute("data-tab");
+          render();
+        });
+      });
+      appEl.querySelectorAll("[data-machine]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.machine = btn.getAttribute("data-machine");
+          render();
+        });
+      });
+      appEl.querySelectorAll("[data-open]").forEach(function (el) {
+        el.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          openProduct(el.getAttribute("data-open"), true);
+        });
+      });
+      var sortEl = document.getElementById("sortSelect");
+      if (sortEl) {
+        sortEl.addEventListener("change", function () {
+          state.sortKey = sortEl.value;
+          state.compareOpen = true;
+          render();
+        });
+      }
+      var detEl = document.getElementById("compareDetails");
+      if (detEl) {
+        detEl.addEventListener("toggle", function () {
+          state.compareOpen = detEl.open;
+        });
+      }
+    }
+
+    function renderDetail(product) {
+      var cat = newCat(product);
+      var siblings = ORDERED.filter(function (p) { return newCat(p) === cat; });
+      var idx = siblings.findIndex(function (p) { return p.id === product.id; });
+      var prev = idx > 0 ? siblings[idx - 1] : null;
+      var next = idx < siblings.length - 1 ? siblings[idx + 1] : null;
+      var st = statOf(product.id);
+      var calc = calcProductSummary(product, state.tiers, state.addons);
+
+      var chosen = [];
+      product.tiers.forEach(function (t) {
+        var o = t.options.find(function (x) { return x.id === state.tiers[t.id]; }) || t.options[0];
+        chosen.push({ label: t.label + ": " + o.label, price: o.price });
+      });
+      product.addons.forEach(function (a) {
+        if (state.addons[a.id]) chosen.push({ label: a.label, price: a.price });
+      });
+
+      var comps = PRODUCT_COMPETITORS[product.id] || [];
+
+      var html = "";
+      html += '<section class="section">';
+      html += '<div class="nav-bar">';
+      html += '<button type="button" class="btn btn-primary" id="btnBack">← Zurück zur Übersicht</button>';
+      html += '<span class="badge">' + esc(cat + " · " + (idx + 1) + "/" + siblings.length) + '</span>';
+      if (prev) html += '<button type="button" class="btn btn-quiet" data-nav="' + esc(prev.id) + '">← Vorheriges: ' + esc(prev.shortName) + '</button>';
+      if (next) html += '<button type="button" class="btn btn-quiet" data-nav="' + esc(next.id) + '">Nächstes: ' + esc(next.shortName) + ' →</button>';
+      html += '</div>';
+      html += '</section>';
+
+      html += '<header class="page-header">';
+      html += '<h1 class="page-title">' + esc(product.name) + '</h1>';
+      html += '<p class="page-summary">' + esc(product.baseSummary) + '</p>';
+      html += '</header>';
+
+      // Key Facts
+      html += '<section class="section">';
+      html += '<h2 class="section-heading">Key Facts</h2>';
+      html += '<div class="props-list">';
+      html += '<div class="prop-item"><div class="prop-label">Kategorie</div><div class="prop-val">' + esc(cat) + '</div></div>';
+      html += '<div class="prop-item"><div class="prop-label">Maschinenpark</div><div class="prop-val">' + esc(product.machines.join(" + ")) + '</div></div>';
+      html += '<div class="prop-item"><div class="prop-label">Basis (Lockpreis)</div><div class="prop-val">' + esc(product.baseSummary) + '</div></div>';
+      html += '<div class="prop-item"><div class="prop-label">Sourcing</div><div class="prop-val">' + esc(product.sourcingNote) + '</div></div>';
+      html += '</div>';
+      html += '<div class="metrics-grid">';
+      html += '<div class="metric-card"><div class="metric-val">' + esc(eur(product.basePrice)) + '</div><div class="metric-label">Lockpreis</div></div>';
+      html += '<div class="metric-card"><div class="metric-val">' + esc(eur(st.best.totalBrutto)) + '</div><div class="metric-label">Bestseller-Warenkorb</div><div class="metric-detail">Einschätzung</div></div>';
+      html += '<div class="metric-card"><div class="metric-val">' + esc(eur(st.max.totalBrutto)) + '</div><div class="metric-label">Max-Ausbau</div></div>';
+      html += '<div class="metric-card"><div class="metric-val">~' + esc(eur(st.best.db1)) + '</div><div class="metric-label">Geschätzter DB1 (Bestseller)</div><div class="metric-detail">nach 15 % Gebühr, MwSt., Material, Arbeit/Versand</div></div>';
+      html += '</div>';
+      html += '</section>';
+
+      // Konfigurator
+      html += '<section class="section">';
+      html += '<h2 class="section-heading">Konfigurator</h2>';
+      html += '<div class="config-grid">';
+
+      // Left column
+      html += '<div style="display:flex;flex-direction:column;gap:14px;">';
+      html += '<div><div class="img-wrap"><img src="' + esc(product.imageAsset) + '" alt="' + esc(product.imageAlt) + '"></div>';
+      if (product.imageCaption) html += '<div class="img-caption">' + esc(product.imageCaption) + '</div>';
+      html += '</div>';
+
+      html += '<div class="card" id="liveSummary">';
+      html += buildSummaryHtml(product, chosen, calc);
+      html += '</div>';
+
+      html += '<a class="btn btn-quiet" href="#wettbewerb">↓ Direkt zum Amazon.de-Wettbewerbsvergleich (' + comps.length + ')</a>';
+      html += '</div>';
+
+      // Right column
+      html += '<div style="display:flex;flex-direction:column;gap:18px;">';
+      html += '<div class="segmented">';
+      var presets = [
+        { value: "basis", label: "Basis" },
+        { value: "bestseller", label: "Bestseller-Mix" },
+        { value: "max", label: "Vollausbau" }
+      ];
+      if (state.preset === "custom") presets.push({ value: "custom", label: "Individuell" });
+      presets.forEach(function (pr) {
+        html += '<button type="button" class="seg-btn' + (state.preset === pr.value ? ' active' : '') + '" data-preset="' + pr.value + '">' + esc(pr.label) + '</button>';
+      });
+      html += '</div>';
+
+      product.tiers.forEach(function (t, i) {
+        html += '<div style="display:flex;flex-direction:column;gap:8px;">';
+        html += '<div class="strong">' + (i + 1) + '. ' + esc(t.label) + '</div>';
+        html += '<div class="tile-grid">';
+        t.options.forEach(function (o) {
+          var active = state.tiers[t.id] === o.id;
+          html += '<div class="tile' + (active ? ' active' : '') + '" data-tier="' + esc(t.id) + '" data-opt="' + esc(o.id) + '">';
+          html += '<div class="strong">' + esc(o.label) + '</div>';
+          html += '<div class="tile-price">' + (o.price > 0 ? "+" + esc(eur(o.price)) : "inklusive") + '</div>';
+          html += '<div class="small">' + esc(o.why) + '</div>';
+          html += '</div>';
+        });
+        html += '</div></div>';
+      });
+
+      html += '<div style="display:flex;flex-direction:column;gap:8px;">';
+      html += '<div class="strong">' + (product.tiers.length + 1) + '. Upgrades (mehrfach wählbar)</div>';
+      html += '<div class="tile-grid">';
+      product.addons.forEach(function (a) {
+        var active = Boolean(state.addons[a.id]);
+        html += '<div class="tile' + (active ? ' active' : '') + '" data-addon="' + esc(a.id) + '">';
+        html += '<div class="strong">' + (active ? "✓ " : "") + esc(a.label) + '</div>';
+        html += '<div class="tile-price">+' + esc(eur(a.price)) + '</div>';
+        html += '<div class="small">' + esc(a.why) + '</div>';
+        html += '</div>';
+      });
+      html += '</div></div>';
+
+      html += '<div style="display:flex;flex-direction:column;gap:6px;">';
+      html += '<div class="strong">' + (product.tiers.length + 2) + '. Personalisierung</div>';
+      html += '<div class="input-group"><label for="inpNames" id="lblNames">Namen (' + state.names.length + '/35)</label><input id="inpNames" type="text" maxlength="35" placeholder="z. B. Anna &amp; Max" value="' + esc(state.names) + '"></div>';
+      html += '<div class="input-group"><label for="inpDate" id="lblDate">Datum (' + state.date.length + '/20)</label><input id="inpDate" type="text" maxlength="20" placeholder="z. B. 14.02.2027" value="' + esc(state.date) + '"></div>';
+      html += '<div class="input-group"><label for="inpDed" id="lblDed">Widmung (' + state.dedication.length + '/60)</label><input id="inpDed" type="text" maxlength="60" placeholder="z. B. Für immer wir" value="' + esc(state.dedication) + '"></div>';
+      html += '</div>';
+
+      html += '<div class="table-wrap" id="calcTableWrap">' + buildCalcTableHtml(product, calc) + '</div>';
+      html += '</div></div></section>';
+
+      // Direktvergleich
+      html += '<section class="section" id="wettbewerb">';
+      html += '<h2 class="section-heading">Direktvergleich: Urtrade-Konzept vs. Amazon.de-Wettbewerb</h2>';
+      html += '<p class="small" style="margin-top:0;">Links unser eigenes Urtrade-Konzeptbild (KI-Entwurf), rechts echte Produktfotos der jeweiligen Amazon.de-Wettbewerbs-ASINs zum direkten optischen Vergleich.</p>';
+      html += '<div class="comp-grid">';
+      html += '<div class="card accent-border">';
+      html += '<span class="badge accent">Unser Urtrade-Konzept (KI-Entwurf)</span>';
+      html += '<div class="img-wrap"><img src="' + esc(product.imageAsset) + '" alt="' + esc(product.imageAlt) + '" loading="lazy"></div>';
+      html += '<div class="strong">' + esc(product.name) + '</div>';
+      html += '<div class="price-line">Lockpreis ' + esc(eur(product.basePrice)) + ' → Ziel-Warenkorb ' + esc(eur(st.best.totalBrutto)) + '</div>';
+      html += '<div class="small">Geschätzter DB1: ~' + esc(eur(st.best.db1)) + ' · ' + esc(product.machines.join(" + ")) + '</div>';
+      html += '</div>';
+
+      comps.forEach(function (comp) {
+        html += '<div class="card">';
+        html += '<span class="badge">Amazon.de-Wettbewerb · ASIN ' + esc(comp.asin) + '</span>';
+        html += '<div class="img-wrap square"><img src="assets/comp_' + esc(comp.asin) + '.jpg" alt="Amazon.de Wettbewerbsbild für ASIN ' + esc(comp.asin) + '" loading="lazy"></div>';
+        html += '<div class="strong">' + esc(comp.note) + '</div>';
+        html += '<div class="price-line">Beobachteter Preis: ' + esc(comp.price) + '</div>';
+        html += '<a class="btn btn-quiet" href="https://www.amazon.de/dp/' + esc(comp.asin) + '" target="_blank" rel="noreferrer">Auf Amazon.de ansehen (ASIN ' + esc(comp.asin) + ') →</a>';
+        html += '</div>';
+      });
+      html += '</div></section>';
+
+      // Marktdaten, Differenzierung & Sourcing
+      html += '<section class="section">';
+      html += '<h2 class="section-heading">Marktdaten, Differenzierung &amp; Sourcing</h2>';
+      html += '<p class="small" style="margin-top:0;">Belegte Amazon.de-Referenzen (Stand 20.12.2026):</p>';
+      html += '<div class="table-wrap" style="margin-bottom:16px;"><table><thead><tr><th>ASIN / Referenz</th><th>Preisspanne Basis → Ausbau</th></tr></thead><tbody>';
+      product.benchmarks.forEach(function (b) {
+        html += '<tr><td class="strong">' + esc(b.label) + '</td><td>' + esc(b.detail) + '</td></tr>';
+      });
+      html += '</tbody></table></div>';
+
+      html += '<p class="small">Differenzierungshebel (Einschätzung, aus Pain Points der 1–3★-Bewertungen abgeleitet):</p>';
+      html += '<div class="table-wrap"><table><thead><tr><th>Upgrade</th><th>Hebel / Kundenmehrwert</th></tr></thead><tbody>';
+      product.addons.forEach(function (a) {
+        html += '<tr><td class="strong">' + esc(a.label) + '</td><td>' + esc(a.why) + '</td></tr>';
+      });
+      html += '</tbody></table></div>';
+      html += '<div class="callout"><strong>Sourcing (EU-Rohlinge):</strong> ' + esc(product.sourcingNote) + '</div>';
+      html += '</section>';
+
+      html += '<footer class="sources-footer">Quellen: Amazon.de-Referenz-ASINs (Stand 20.12.2026, belegt) · EK-, Margen- &amp; DB1-Werte: kalkulatorische Einschätzung · Temporäre Vorschau bis 28.12.2026</footer>';
+
+      appEl.innerHTML = html;
+
+      document.getElementById("btnBack").addEventListener("click", function () { closeProduct(true); });
+      appEl.querySelectorAll("[data-nav]").forEach(function (btn) {
+        btn.addEventListener("click", function () { openProduct(btn.getAttribute("data-nav"), true); });
+      });
+      appEl.querySelectorAll("[data-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var k = btn.getAttribute("data-preset");
+          if (k === "custom") return;
+          var s = getPresetState(product, k);
+          state.tiers = s.tiers;
+          state.addons = s.addons;
+          state.preset = k;
+          render();
+        });
+      });
+      appEl.querySelectorAll("[data-tier]").forEach(function (tile) {
+        tile.addEventListener("click", function () {
+          state.tiers[tile.getAttribute("data-tier")] = tile.getAttribute("data-opt");
+          state.preset = "custom";
+          render();
+        });
+      });
+      appEl.querySelectorAll("[data-addon]").forEach(function (tile) {
+        tile.addEventListener("click", function () {
+          var id = tile.getAttribute("data-addon");
+          state.addons[id] = !state.addons[id];
+          state.preset = "custom";
+          render();
+        });
+      });
+
+      function updatePersonalizationPreview() {
+        var cNow = calcProductSummary(product, state.tiers, state.addons);
+        var ch = [];
+        product.tiers.forEach(function (t) {
+          var o = t.options.find(function (x) { return x.id === state.tiers[t.id]; }) || t.options[0];
+          ch.push({ label: t.label + ": " + o.label, price: o.price });
+        });
+        product.addons.forEach(function (a) {
+          if (state.addons[a.id]) ch.push({ label: a.label, price: a.price });
+        });
+        var sumEl = document.getElementById("liveSummary");
+        if (sumEl) sumEl.innerHTML = buildSummaryHtml(product, ch, cNow);
+      }
+
+      var inpNames = document.getElementById("inpNames");
+      var inpDate = document.getElementById("inpDate");
+      var inpDed = document.getElementById("inpDed");
+      if (inpNames) inpNames.addEventListener("input", function () {
+        state.names = inpNames.value.slice(0, 35);
+        document.getElementById("lblNames").textContent = "Namen (" + state.names.length + "/35)";
+        updatePersonalizationPreview();
+      });
+      if (inpDate) inpDate.addEventListener("input", function () {
+        state.date = inpDate.value.slice(0, 20);
+        document.getElementById("lblDate").textContent = "Datum (" + state.date.length + "/20)";
+        updatePersonalizationPreview();
+      });
+      if (inpDed) inpDed.addEventListener("input", function () {
+        state.dedication = inpDed.value.slice(0, 60);
+        document.getElementById("lblDed").textContent = "Widmung (" + state.dedication.length + "/60)";
+        updatePersonalizationPreview();
+      });
+    }
+
+    function buildSummaryHtml(product, chosen, calc) {
+      var h = '<div class="strong">Deine Konfiguration</div>';
+      h += '<div class="small">Basis: ' + esc(eur(product.basePrice)) + '</div>';
+      chosen.forEach(function (c) {
+        h += '<div class="summary-row"><span>' + esc(c.label) + '</span><span>+' + esc(eur(c.price)) + '</span></div>';
+      });
+      if (state.names) h += '<div><strong>Namen:</strong> ' + esc(state.names) + '</div>';
+      if (state.date) h += '<div><strong>Datum:</strong> ' + esc(state.date) + '</div>';
+      if (state.dedication) h += '<div><strong>Widmung:</strong> „' + esc(state.dedication) + '“</div>';
+      h += '<div class="strong" style="font-size:20px;margin-top:6px;">Endpreis: ' + esc(eur(calc.totalBrutto)) + '</div>';
+      h += '<div class="small">Geschätzter DB1: ' + esc(eur(calc.db1)) + ' (' + calc.db1Pct.toFixed(0) + ' % vom Netto-VK)</div>';
+      return h;
+    }
+
+    function buildCalcTableHtml(product, calc) {
+      var tone = calc.db1 > 5 ? "tone-success" : "tone-warn";
+      return '<table><thead><tr><th>Gesamtsumme</th><th class="num">Betrag</th></tr></thead><tbody>' +
+        '<tr><td>Basis</td><td class="num">' + esc(eur(product.basePrice)) + '</td></tr>' +
+        '<tr><td>Aufschläge</td><td class="num">+' + esc(eur(calc.upgradeSum)) + '</td></tr>' +
+        '<tr><td class="strong">Endpreis (brutto)</td><td class="num strong">' + esc(eur(calc.totalBrutto)) + '</td></tr>' +
+        '<tr><td>Netto-VK</td><td class="num">' + esc(eur(calc.nettoVK)) + '</td></tr>' +
+        '<tr><td>– Marktplatzgebühr (15 %)</td><td class="num">' + esc(eur(calc.amazonFee)) + '</td></tr>' +
+        '<tr><td>– Material</td><td class="num">' + esc(eur(calc.materialTotal)) + '</td></tr>' +
+        '<tr><td>– Arbeit &amp; Versand</td><td class="num">' + esc(eur(calc.laborShipTotal)) + '</td></tr>' +
+        '<tr><td class="strong">Geschätzter DB1</td><td class="num"><span class="' + tone + '">' + esc(eur(calc.db1)) + '</span></td></tr>' +
+        '</tbody></table>';
+    }
+
+    function render() {
+      var prod = state.selectedProductId ? ALL_PRODUCTS.find(function (p) { return p.id === state.selectedProductId; }) : null;
+      if (prod) renderDetail(prod);
+      else renderOverview();
+    }
+
+    // Initial hash check
+    var initialHash = (window.location.hash || "").replace(/^#/, "");
+    if (initialHash && ALL_PRODUCTS.some(function (p) { return p.id === initialHash; })) {
+      openProduct(initialHash, false);
+    } else {
+      render();
+    }
+  })();
+  </script>
+</body>
+</html>

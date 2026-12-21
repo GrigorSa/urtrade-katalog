@@ -1,0 +1,50 @@
+name: Deploy Urtrade Katalog to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build static site
+        run: |
+          mkdir -p _site/assets
+          cp index.html robots.txt .nojekyll _site/
+          python3 - <<'PY'
+          import base64, glob, os
+          for p in sorted(glob.glob("assets_b64/*.b64")):
+              name = os.path.basename(p)[:-4]
+              with open(p, "r") as f:
+                  data = base64.b64decode(f.read())
+              with open(os.path.join("_site/assets", name), "wb") as out:
+                  out.write(data)
+          print("Decoded", len(os.listdir("_site/assets")), "assets")
+          PY
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
